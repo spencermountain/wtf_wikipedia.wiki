@@ -199,7 +199,7 @@ my german <a href="https://de.wikiversity.org/wiki/relative_link" target="_blank
 * Inter-wiki links can be encoded by `domain:language:article` (e.g. `w:de:my_article` which is short for  `wikipedia:de:my_article`) to refer to content that is available in a specific language only (e.g. the english Wikipedia only).
 
 Mapping wiki domain abbreviation with a hash:
-``javscript
+```javscript
 var vDomainMap = {};
 vDomainMap["w"] = "wikipedia";
 vDomainMap["wikipedia"] = "wikipedia";
