@@ -6,7 +6,7 @@ Similar to programming languages the abstract syntax trees can be derived from a
 
 The following example is currently not an available feature in `wtf_wikipedia`. It could serve as basis for further generation of other export formats for formats that will never be implemented in `wtf_wikipedia`.
 
-Wiki Page -&gt;&gt; `wtf_wikipedia.js` -&gt;&gt; AST -&lt;&lt; `ast2odf.js` -&gt;&gt; Open Document Format 
+Wiki Page &gt;-&gt; `wtf_wikipedia.js` &gt;-&gt; AST &gt;-&gt; `ast2odf.js` &gt;-&gt; Open Document Format 
 
 ```javascript
 {
