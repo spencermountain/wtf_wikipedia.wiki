@@ -12,7 +12,7 @@ If you just want the source text of an MediaWiki article, call the API in the br
 var wtf = require('wtf_wikipedia');
 
 //call the API and process the  markup 'pWikiSource' in the callback function of the API
-wtf.from_api('Toronto', 'en', function(pWikiSource) {
+wtf.fetch('Toronto', 'en', function(pWikiSource) {
   // do something with wiki markup return by the callback function in the parameter pWikiSource (String)
 });
 ```
