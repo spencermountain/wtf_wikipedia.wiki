@@ -1,0 +1,1 @@
+Based on concepts that are developed by John MacFarlane the developer of [https://www.pandoc.org PanDoc]
