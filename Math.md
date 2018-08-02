@@ -60,8 +60,13 @@ If we decompose all tasks of `wtf_wikipedia` in the main 3 tasks:
 * `wtf_fetch` to download the wiki markdown from the MediaWiki API,
 * `wtf_parse` to create an Abstract Syntax Tree AST from the wiki markdown and
 * `wtf_output` to generate different output formats from the AST like [PanDoc](https://www.pandoc.org),
-then handling math expressions in `wtf_wikipedia` is addressing `wtf_parse` with detecting if math expression is `INLINE` or `BLOCK` and rendering the LaTeX code for the math expression to a specific output format in `wtf_output` task. 
+
+The handling of math expressions in `wtf_wikipedia` is addressing 
+* `wtf_parse` with detection if math expressions are `INLINE` or `BLOCK` and 
+* with rendering the LaTeX code for the math expression to a specific output format in `wtf_output` task. 
+
 Regular expressions can be used to determine what display format of the mathematical expression is intended by the authors of the Wiki MarkDown article.
+
 * (`BLOCK`) First determine the DisplayMath by a regular expression with a
   * newline, colon and `math`-tag opening the block with the mathematical expression in LaTeX syntax,
   * the mathematical expression in LaTeX syntax itself and
