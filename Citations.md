@@ -17,7 +17,7 @@ The JSON hash `data` contains all parsed citation from the Wiki Markdown article
 If you want to analyse how `wtf_wikipedia` parses the citations you should look at `/src/section/references.js`. The parsing process is part of section parsing method `doSection(section, wiki, options)` in `/src/section/index.js` via the call of  
 ```javascript 
 wiki = parse.references(section, wiki, options);
-```. 
+```
 The method of parsing the references is defined in `/src/section/references.js` - see also the basic structure of parsing method in [Parsing Wiki Source](https://github.com/spencermountain/wtf_wikipedia/wiki/Parsing--Wiki-Source))
 
 ## Helpful Links for Citation Handling in JavaScript
