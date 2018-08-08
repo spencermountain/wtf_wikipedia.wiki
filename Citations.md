@@ -14,7 +14,11 @@ wtf.fetch("Swarm intelligence", 'en', function (wikimarkdown, page_identifier, l
 The JSON hash `data` contains all parsed citation from the Wiki Markdown article in `data.citations`, which is an array of all collected citations during the `wtf.parse(...)`-Call.
 
 ## Parsing Citations/References
-If you want to analyse how `wtf_wikipedia` parses the citations you should look at `/src/section/references.js`. The parsing process is part of section parsing method `doSection(section, wiki, options)` in `/src/section/index.js` via the call of  
+If you want to analyse how `wtf_wikipedia` parses the citations you should look at `/src/section/references.js`. The parsing process is part of section parsing method 
+```javascript 
+doSection(section, wiki, options) 
+```
+in `/src/section/index.js` via the call of  
 ```javascript 
 wiki = parse.references(section, wiki, options);
 ```
