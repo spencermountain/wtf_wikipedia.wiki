@@ -37,5 +37,7 @@ Paragraph and Section object have one thing in common. Section have a content li
 
 So the object `ContentList` could be generate in a following way:
 * Create a subdirectory `src/contentlist` 
-* a content list is generate in the file `src/contentlist/ContentList.js` `paragraphs`.
+* a content list is generate in the file `src/contentlist/ContentList.js` 
+* `paragraphs` inherit all the methods and attributes from the `contentlist`.
+* the method `doSection()` splits into paragraphs and store the paragraphs in order of appearance in the `contentlist`
 * output to HTML, LaTeX, ... generate the section, subsection, ... with the title according to the depth then 
