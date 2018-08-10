@@ -147,3 +147,10 @@ The next line is a BLOCK expression in a separate line.
 $$ f(x) $$
 This is the text below the BLOCK expression.
 ```
+
+## Current Status - Relevant for Processing Math Expressions
+* in version 5.0 the method `kill_xml()` in `/src/document/preProcess/kill_xml.js` removes mathematical expressions wrapped into `math`-tags.
+* `kill_xml()` is called as preprocess so any handler for mathematical expressions will have nothing to process.
+* first step of handling math expressions will be to keep the mathematical expressions in the wiki source text.
+* convert a mathematical expression into a tree node in the Abstract Syntax Tree AST.
+* export a specific output format has to decide with options if the mathematical expressions should be kept in the output or removed from the output (e.g. plain text).
