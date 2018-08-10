@@ -1,1 +1,2 @@
-Based on concepts that are developed by John MacFarlane the developer of PanDoc - https://www.pandoc.org 
+* Parsing Concepts are based on [Parsoid](https://www.mediawiki.org/wiki/Parsoid) - https://www.mediawiki.org/wiki/Parsoid 
+* Output: Based on concepts of document conversion are developed by John MacFarlane the developer of PanDoc - https://www.pandoc.org 
