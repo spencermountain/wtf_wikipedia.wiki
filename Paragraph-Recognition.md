@@ -203,6 +203,7 @@ The icon [[File:warning_icon.png]] visualizes a warning in the upcoming paragrap
 ```
 
 ## Tables as generic ContentList
+
 * A table is a `ContentList` of  `TableHeader` and `TableRows`,
 * A `TableHeader` is a `ContentList` of `THCell` 
 * A `TableBody` is a `ContentList` of `TableRow`
