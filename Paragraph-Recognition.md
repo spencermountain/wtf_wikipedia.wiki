@@ -200,8 +200,6 @@ The icon [[File:warning_icon.png]] visualizes a warning in the upcoming paragrap
 * self-protection should be applied with Y ...
 ```
 
-```
-
 ## Tables as generic ContentList
 
 * A table is a `ContentList` of  `TableHeader` and `TableRows`,
