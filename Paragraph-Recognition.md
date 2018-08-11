@@ -153,6 +153,7 @@ We have to perform 3 major steps
   bulletlist.push(createNode4AST("ItemBulletList",parseContentList("3 referees")))
   bulletlist.push(createNode4AST("CloseBulletList"))
 ```
+## Create a Node for the AST
 The method `createNode4AST()` creates a very simple node for the Abstract Syntax Tree (AST) by return a hash with just the `type` attribute. This AST node can populated with additional attributes that may be relevant for generation of output formats. 
 
 ```javascript
@@ -164,7 +165,7 @@ The method `createNode4AST()` creates a very simple node for the Abstract Syntax
 ```
 
 
-`parseContentList()` will not be necessary here in this example, because the item does not contain substructure of the AST and is just a `TextBlock` that will be splitted into sentences. The example above will provide for the wiki source 
+The method `parseContentList()` decomposes a string in tree nodes of the AST. Parsing a `ContentList` or even `TextBlock` will not be necessary here in this example, because the item contain just one sentence. If the  item contains substructure of the AST e.g. a `TextBlock` then `parseContentList()` will be split the `TextBlock` into a `ContentList` of sentences. The basic example mentioned above will provide used again as parsing source of the wiki: 
 ```markdown
 ==Soccer==
 The soccer game consists of the following components:
@@ -172,7 +173,7 @@ The soccer game consists of the following components:
 * 3 referees
 The game last 90 min.
 ```
-the following AST of the section:
+Parsing will create the following AST of the section above:
 * AST Type: `SectionHeader` value: `Soccer`
 * AST Type: `TextBlock` value: `The output will be rendered in HTML`
 * AST Type: `OpenBulletList` 
@@ -180,6 +181,7 @@ the following AST of the section:
 * AST Type: `ItemBulletList` value: `3 referees` 
 * AST Type: `CloseBulletList` 
 * AST Type: `TextBlock` value: `The game last 90 min.` 
+
 This example is a linear concatenation of content elements in a `ContentList`. But this violates a bit the syntactical structure of the document. So it is recommended to design the `BulletList` as an extension of the `ContentList`.
  
 * AST Type: `SectionHeader` value: `Soccer`
