@@ -6,6 +6,7 @@ To follow the `wtf_wikipedia` structure the following implementation is suggeste
 * a paragraph consist of array of content elements of that are stored in order of appearance.
 * content elements of the section are just an array paragraphs, while content elements of a paragraph are images, mathematical expressions, tables, lists, ...
 * output generation checks the type of on content element and determines the appropriate method for output generation.
+The implementation of a paragraph is related to a more generic element of an Abstract Syntax Tree (AST) called `ContentList`. The following explaination describes how a paragraph can be implemented as `ContentList` of type `Paragraph`. Furthermore it will be shown, how the all parsed elements, `List`, `Table`, ... can be described as extension of a `ContentList`. Even a `Section` can be described as an extension of `ContentList`.
 
 ## Order of Content Elements are lost during parsing - Release 5.0 and before
 During parsing of the wiki source, the order of content element gets lost. The introduction of the `ContentList` fixes that. The following example shows the loss of page order
