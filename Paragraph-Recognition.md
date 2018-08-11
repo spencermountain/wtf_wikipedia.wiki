@@ -8,7 +8,7 @@ To follow the `wtf_wikipedia` structure the following implementation is suggeste
 * output generation checks the type of on content element and determines the appropriate method for output generation.
 
 ## Order of Content Elements are lost during parsing - Release 5.0 and before
-During the parsing in the wiki source text the order of content element gets lost.
+During parsing of the wiki source, the order of content element gets lost. The introduction of the `ContentList` fixes that. The following example shows the loss of page order
 
 ```markdown
 ==Soccer==
@@ -27,7 +27,11 @@ The output will be rendered in HTML
 The soccer game consists of the following components:
 The game last 90 min.
 ```
-Especially when the preceeding text `The soccer game ...` must appear before the list and concluding remarks must appear after the list to be logically comprehensive, then order of appearance must be preserved by the paragraphs. Even if paragraphs are not introduced, then order of appearance must be preserved in a `contentlist`.
+Especially when the preceeding text `The soccer game ...` must appear logically before the list and the concluding remarks must appear after the list to be comprehensive to the reader, then order of appearance must be preserved by the paragraphs and in general on every level of the Abstract Syntax Tree (AST). Even if paragraphs are not introduced in `wtf_wikipedia`, then order of appearance must be preserved in a `contentlist`.
+* AST Type: `SectionHeader` value: `Soccer`
+* AST Type: `TextBlock` value: `The output will be rendered in HTML`
+* AST Type: `List` 
+* AST Type: `TextBlock` value: `The game last 90 min.` 
 
 The key challenges is anyway to preserve the order of appearing in `Section` object. 
 
@@ -133,3 +137,69 @@ To implement the content list in a generic way with a software design that allow
 Even the headers of the sections can be designed as first contents element of a `ContentList`. The introduction of `ContentList` 
 * fixes the `loss of content element order` on the section level
 * builds a generic structure for building the Abstract Syntax Tree (AST)
+
+## List as generic ContentList
+The `ContentList` provides a generic structure for the Abstract Syntax Tree (AST). Refering to example above.
+We have to perform 3 major steps 
+* open the bullet list or enumeration
+* create a content element in the `ContentList` for all items of the bullet list or enumeration and populate the content list with items of list
+
+```javascript
+  let bulletlist = new ContentList();
+  
+  bulletlist.push(createNode4AST("OpenBulletList"))
+  bulletlist.push(createNode4AST("ItemBulletList",parseContentList("2 Teams with 11 players each,")))
+  bulletlist.push(createNode4AST("ItemBulletList",parseContentList("3 referees")))
+  bulletlist.push(createNode4AST("CloseBulletList"))
+```
+The method `createNode4AST()` creates a very simple node for the Abstract Syntax Tree (AST) by return a hash with just the `type` attribute. This AST node can populated with additional attributes that may be relevant for generation of output formats. 
+
+```javascript
+  const createNode4AST = function(nodeid) {
+    return {
+               "type":nodeid
+           }
+  }
+```
+
+
+`parseContentList()` will not be necessary here in this example, because the item does not contain substructure of the AST and is just a `TextBlock` that will be splitted into sentences. The example above will provide for the wiki source 
+```markdown
+==Soccer==
+The soccer game consists of the following components:
+* 2 Teams with 11 players each,
+* 3 referees
+The game last 90 min.
+```
+the following AST of the section:
+* AST Type: `SectionHeader` value: `Soccer`
+* AST Type: `TextBlock` value: `The output will be rendered in HTML`
+* AST Type: `OpenBulletList` 
+* AST Type: `ItemBulletList` value: `2 Teams with 11 players each,` 
+* AST Type: `ItemBulletList` value: `3 referees` 
+* AST Type: `CloseBulletList` 
+* AST Type: `TextBlock` value: `The game last 90 min.` 
+This example is a linear concatenation of content elements in a `ContentList`. But this violates a bit the syntactical structure of the document. So it is recommended to design the `BulletList` as an extension of the `ContentList`.
+ 
+* AST Type: `SectionHeader` value: `Soccer`
+* AST Type: `TextBlock` value: `The output will be rendered in HTML`
+* AST Type: `BulletList` as extension of `ContentList`
+  * AST Type: `OpenBulletList` 
+  * AST Type: `ItemBulletList` value: `2 Teams with 11 players each,` 
+  * AST Type: `ItemBulletList` value: `3 referees` 
+  * AST Type: `CloseBulletList` 
+* AST Type: `TextBlock` value: `The game last 90 min.` 
+
+## Difference between Paragraph, TextBlock and ContentList
+* a `Paragraph` will be rendered differently that just a `ContentList`. The `ContentList` as list of content elements concatenates just the generated output of elements of the list, while `Paragraph` wrap the generated output e.g. for HTML with `p`-tag.  
+* A `TextBlock` is basically a `ContentList` of `Sentences`, `Citations` and `References`. Tables, Infoboxes, ... were already parsed. If inline images are allowed as content elements of the content list `Sentence` must be decided by the `wtf_wikipedia` maintainers (see [Images](https://www.mediawiki.org/wiki/Help:Images) ). Inline images are helpful for text comprehension.
+```markdown
+The icon [[File:warning_icon.png]] visualizes a warning in the upcoming paragraph.
+...
+* [[File:warning_icon.png]] be aware of chemical X, it is nephrotoxic and destroys the kidney.
+* self-protection should be applied with Y ...
+```
+
+```
+
+## Tables as generic ContentList
