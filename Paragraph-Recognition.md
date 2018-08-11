@@ -30,7 +30,7 @@ The game last 90 min.
 ```
 Especially when the preceeding text `The soccer game ...` must appear logically before the list and the concluding remarks must appear after the list to be comprehensive to the reader, then order of appearance must be preserved by the paragraphs and in general on every level of the Abstract Syntax Tree (AST). Even if paragraphs are not introduced in `wtf_wikipedia`, then order of appearance must be preserved in a `contentlist`.
 * AST Type: `SectionHeader` value: `Soccer`
-* AST Type: `TextBlock` value: `The output will be rendered in HTML`
+* AST Type: `TextBlock` value: `The soccer game consists of the following components:`
 * AST Type: `List` 
 * AST Type: `TextBlock` value: `The game last 90 min.` 
 
