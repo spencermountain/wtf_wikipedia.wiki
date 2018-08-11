@@ -114,7 +114,7 @@ So the object `ContentList` could be generate in a following way:
  
 ```
 
-To implement in a generic way with a software design that allows adding new output formats the refactoring could be implemented in the following way.
+To implement the content list in a generic way with a software design that allows adding new output formats the refactoring could be implemented in the following way (see possible other output formats on [PanDoc Website](https://www.pandoc.org/try) ).
 ```javascript
   
   let contentlist = new ContentList();
