@@ -188,8 +188,8 @@ A tree node for `Paragraph` will be created with `createNode4AST("Paragraph")` a
 
 ## parseContentList() Method
 ```javascript
-  bulletlist.push(createNode4AST("ItemBulletList",parseContentList("2 Teams with 11 players each,")))
-  bulletlist.push(createNode4AST("ItemBulletList",parseContentList("3 referees")))
+var n1 = createNode4AST("ItemBulletList",parseContentList("2 Teams with 11 players each,"))
+var n2 = createNode4AST("ItemBulletList",parseContentList("3 referees"))
 ```
 
 The method `parseContentList()` decomposes a string in tree nodes of the AST. Parsing a `ContentList` or even `TextBlock` will not be necessary here in this example, because the item contain just one sentence. If the  item contains substructure of the AST e.g. a `TextBlock` then `parseContentList()` will be split the `TextBlock` into a `ContentList` of sentences. The basic example mentioned above will provide used again as parsing source of the wiki: 
