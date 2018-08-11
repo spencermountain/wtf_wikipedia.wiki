@@ -163,7 +163,34 @@ The method `createNode4AST()` creates a very simple node for the Abstract Syntax
            }
   }
 ```
+A tree node for `Paragraph` will be created with `createNode4AST("Paragraph")` and populated with more content. A node-specific constructor could use `switch` command for adding type specific additional attributes.
 
+```javascript
+  const createNode4AST = function(nodeid) {
+     let ast_node = {
+               "type":nodeid
+           };
+     switch (nodeid) {
+        case "Paragraph":
+           ast_node.contentlist = new ContentList()
+        break;
+        case "Section":
+           ast_node.title = "";
+           ast_node.depth = -1;
+           ast_node.contentlist = new ContentList()
+        break;
+        default:
+    
+    }
+    return 
+  }
+```
+
+## parseContentList() Method
+```javascript
+  bulletlist.push(createNode4AST("ItemBulletList",parseContentList("2 Teams with 11 players each,")))
+  bulletlist.push(createNode4AST("ItemBulletList",parseContentList("3 referees")))
+```
 
 The method `parseContentList()` decomposes a string in tree nodes of the AST. Parsing a `ContentList` or even `TextBlock` will not be necessary here in this example, because the item contain just one sentence. If the  item contains substructure of the AST e.g. a `TextBlock` then `parseContentList()` will be split the `TextBlock` into a `ContentList` of sentences. The basic example mentioned above will provide used again as parsing source of the wiki: 
 ```markdown
