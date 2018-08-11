@@ -17,7 +17,7 @@ The soccer game consists of the following components:
 * 3 referees
 The game last 90 min.
 ```
-The output will be rendered in HTML
+The output will be rendered in HTML in release 5.0 and the order of block of text is lost.  
 ```html
 <h1>Soccer</h1>
 <ul>
@@ -33,7 +33,7 @@ Especially when the preceeding text `The soccer game ...` must appear logically 
 * AST Type: `List` 
 * AST Type: `TextBlock` value: `The game last 90 min.` 
 
-The key challenges is anyway to preserve the order of appearing in `Section` object. 
+The key challenges is anyway to preserve the order of content elements in a `Section` or `Paragraph` object. 
 
 ## Proposed Steps to implement Paragraphs
 * change `doSection()` 
