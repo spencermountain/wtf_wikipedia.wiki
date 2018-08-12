@@ -2,16 +2,20 @@ The `ContentList` is the most generic element for Abstract Syntax Tree (AST). Th
 
 The following list describes the block level parsing of `ContentList`. Assume we wiki source like this:
 ```markdown
-this is a line 1 of a TextBlock
+this is a line 1 of a TextBlock 
 this is a line 2 of a TextBlock
 this is a line 3 of a TextBlock
 * this is a line 1 of a BulletList
 * this is a line 2 of a BulletList
 this is a line 1 of the next TextBlock
-this is a line 2 of the next TextBlock
+this is a line 2 of the next TextBlock with inline math <math>k^2</math>
 : this is a line 1 of a EnumList
 : this is a line 2 of a EnumList
-this is the last line of the document
+the following line is a MathBlock as separate rendered line
+:<math>
+  \sum_{k=1}^{n} k^2  
+</math> 
+this is the last line of the document 
 ```
 
 ## Main Parsing Steps for ContentList
@@ -29,8 +33,9 @@ while (i<split.length) {
          // check if line starts with ":<math>", "::<math>", ":::<math>", ...
          // If "YES" aggregate line until closing math-tag </math> appears in line
          if (split[i].match(/[:]+<math>/)) {
-            // handle block math expression
-            while ((i<split.length) && (split[i].length > 0) && (split[i].indexOf("</math>") < 0)) {
+            //MATHBLOCK: handle block math expression - define as function parseMathBlock()
+            while ((i<split.length) && (split[i].length > 0) 
+                   && (split[i].indexOf("</math>") < 0)) {
               line_array.push(split[i]);
               i++
             };
