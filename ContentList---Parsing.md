@@ -9,12 +9,47 @@ this is a line 3 of a TextBlock
 * this is a line 2 of a BulletList
 this is a line 1 of the next TextBlock
 this is a line 2 of the next TextBlock with inline math <math>k^2</math>
-: this is a line 1 of a EnumList
-: this is a line 2 of a EnumList
-the following line is a MathBlock as separate rendered line
+# this is a line 1 of a EnumList
+# this is a line 2 of a EnumList
+the following lines define a MathBlock as separate rendered line
 :<math>
-  \sum_{k=1}^{n} k^2  
+  \sum_{k=1}^{n} k^2
+  + n^3  
 </math> 
+this is the last line of the document 
+```
+The `parseBlock()` method decompose the wiki source into the follow AST tree nodes
+* AST Type: `TextBlock` 
+```markdown
+this is a line 1 of a TextBlock 
+this is a line 2 of a TextBlock
+this is a line 3 of a TextBlock
+```
+* AST Type: `BulletList` 
+```markdown
+* this is a line 1 of a BulletList
+* this is a line 2 of a BulletList
+```
+* AST Type: `TextBlock` 
+this is a line 1 of the next TextBlock
+this is a line 2 of the next TextBlock with inline math <math>k^2</math>
+```
+* AST Type: `EnumList` 
+```markdown
+# this is a line 1 of a EnumList
+# this is a line 2 of a EnumList
+```
+* AST Type: `TextBlock` 
+```markdown
+the following lines define a MathBlock as separate rendered line
+```
+* AST Type: `MathBlock` 
+```latex
+  \sum_{k=1}^{n} k^2
+  + n^3  
+```
+* AST Type: `TextBlock` 
+```markdown
 this is the last line of the document 
 ```
 
