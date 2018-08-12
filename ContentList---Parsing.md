@@ -1,5 +1,19 @@
 The `ContentList` is the most generic element for Abstract Syntax Tree (AST). This document explains the parsing elements done in the content list. 
 
+The following list describes the block level parsing of `ContentList`. Assume we wiki source like this:
+```markdown
+this is a line 1 of a TextBlock
+this is a line 2 of a TextBlock
+this is a line 3 of a TextBlock
+* this is a line 1 of a BulletList
+* this is a line 2 of a BulletList
+this is a line 1 of the next TextBlock
+this is a line 2 of the next TextBlock
+: this is a line 1 of a EnumList
+: this is a line 2 of a EnumList
+this is the last line of the document
+```
+
 ## Main Parsing Steps for ContentList
 * The parsing of Vicky document is based on the line split of the wiki source.
 * a iteration over lines populate an array of line `line_array` until a specific content elements ends (e.g. a `TextBlock`, `List` (e.g. `BulletList`, `EnumList`), `InfoBox`, `Table`, `Indentation` or mathematical expression, ...
