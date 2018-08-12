@@ -1,4 +1,4 @@
-The `ContentList` is the most generic element for Abstract Syntax Tree (AST). This document explains the parsing elements done in the content list. 
+The `ContentList` is the most generic element for Abstract Syntax Tree (AST). This document explains the parsing elements done in the content list. The following description is not implemented in `wtf_wikipedia 5.0` and serves as a basis for the design process. Please feel free to adapt the content of this GitHub wiki and improve the description prior to implementation of the solution.
 
 The following list describes the block level parsing of `ContentList`. Assume we wiki source like this:
 ```markdown
@@ -22,7 +22,11 @@ The `parseBlock()` method decompose the wiki source into the follow AST tree nod
 ```javascript 
 let split = wiki.split(/\r?\n/);
 ```
-The variable `split` is an array of lines. Now we have to iterate over the lines of `split` and check the first character:
+The variable `split` is an array of lines and `wiki.split()` is method available for strings (don't get confused). Now we have to iterate over the lines of the array `split` and check the first character. The first character of a line stored in the `split[i]` can be accessed by:
+```javascript 
+split[i].charAt(0)
+```
+Now we expand the idea mentioned above by a `while` iteration over the array of lines `split`. Furthermore we define an object `parser_pos` that stores the current index of lines, because parsing methods increment the index for the block end test and aggregation of lines in `line_array`.
 ```javascript 
 let contentlist = new ContentList()
 
@@ -56,6 +60,8 @@ while (i<split.length) {
   parser_pos.line_array = [];
 }
 ```
+In `wtf_wikipedia 5.0` the AST nodes for `EnumList` and `BulletList` are handled in `/src/list`.  This can be handled still by the already existing methods implemented. The only requirement is, that the generated tree nodes in `ContentList` can be destinguished by the type of tree node i.e.  `EnumList` and `BulletList`, which is necessary for the output generation in different formats.
+ 
 The result of the parsing process is more or less an array the following tree nodes of the Abstract Syntax Tree AST:
 * AST Type: `TextBlock` 
 ```markdown
@@ -102,15 +108,22 @@ let contentlist = new ContentList();
 let split = wiki.split(/\r?\n/);
 let i=0;
 let line_array = [];
+
+function block_end_check(pCondition) {
+  return (i<split.length) && (split[i].length > 0) &&  (!pCondition)
+}
+
 while (i<split.length) {
-  switch (split[i].charAt(0)) {
+  first_char = split[i].charAt(0) || "A"; 
+  // "A" or any other character A-Z or a-z means;
+  // it is a line of TextBlock
+  switch (first_char) {
       case ":":
          // check if line starts with ":<math>", "::<math>", ":::<math>", ...
          // If "YES" aggregate line until closing math-tag </math> appears in line
          if (split[i].match(/[:]+<math>/)) {
             //MATHBLOCK: handle block math expression - define as function parseMathBlock()
-            while ((i<split.length) && (split[i].length > 0) 
-                   && (split[i].indexOf("</math>") < 0)) {
+            while (block_end_check(split[i].indexOf("</math>") >= 0)) {
               line_array.push(split[i]);
               i++
             };
@@ -131,7 +144,7 @@ while (i<split.length) {
              }
          } else {
             // aggregate all indentation as block
-            while ((i<split.length) && (split[i].length > 0) && (split[i].charAt(0) == ":")) {
+            while (block_end_check(first_char != ":") == true) {
               line_array.push(split[i]);
               i++
             };
@@ -163,6 +176,7 @@ while (i<split.length) {
          }
       break;
       default:
+         // Handle lines of TextBlock or (optional) split paragraphs by double "\n" 
   };
   line_array = [];
   i++;
