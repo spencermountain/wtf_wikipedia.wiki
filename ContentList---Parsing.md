@@ -109,8 +109,12 @@ let split = wiki.split(/\r?\n/);
 let i=0;
 let line_array = [];
 
-function block_end_check(pCondition) {
-  return (i<split.length) && (split[i].length > 0) &&  (!pCondition)
+function block_end_check(split,i,pCondition) {
+  // split is an array of lines and i the current index in the block parse
+  // parameter pCondition is condition that defines the block end
+  // the returned boolean variable is used in a while statement,
+  // so boolean return should be true, if block did not end.
+  return Boolean((i<split.length) && (split[i].length > 0) &&  (!pCondition))
 }
 
 while (i<split.length) {
@@ -123,7 +127,7 @@ while (i<split.length) {
          // If "YES" aggregate line until closing math-tag </math> appears in line
          if (split[i].match(/[:]+<math>/)) {
             //MATHBLOCK: handle block math expression - define as function parseMathBlock()
-            while (block_end_check(split[i].indexOf("</math>") >= 0)) {
+            while (block_end_check(split,i,split[i].indexOf("</math>") >= 0)) {
               line_array.push(split[i]);
               i++
             };
@@ -144,7 +148,7 @@ while (i<split.length) {
              }
          } else {
             // aggregate all indentation as block
-            while (block_end_check(first_char != ":") == true) {
+            while (block_end_check(split,i,first_char != ":")) {
               line_array.push(split[i]);
               i++
             };
