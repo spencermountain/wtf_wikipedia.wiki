@@ -61,7 +61,7 @@ this is the last line of the document
 * If the next line indicates, that the new content element starts (e.g. `TextBlock` ends and `BulletList` starts), then previously populated array of lines is concatenated and send to the appropriate message for parsing
 ```javascript
 let contentlist = new ContentList();
-let split = wiki.split("\n");
+let split = wiki.split(/\r?\n/);
 let i=0;
 let line_array = [];
 while (i<split.length) {
