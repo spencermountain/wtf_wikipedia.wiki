@@ -18,7 +18,45 @@ the following lines define a MathBlock as separate rendered line
 </math> 
 this is the last line of the document 
 ```
-The `parseBlock()` method decompose the wiki source into the follow AST tree nodes
+The `parseBlock()` method decompose the wiki source into the follow AST tree nodes. The key strategy to split into blocks is the first character of a line. This implies, that `parseBlock()` method needs a line split first, performed by:
+```javascript 
+let split = wiki.split(/\r?\n/);
+```
+The variable `split` is an array of lines. Now we have to iterate over the lines of `split` and check the first character:
+```javascript 
+let contentlist = new ContentList()
+
+let parser_pos = {
+   "index":i,
+   "lines":split,
+   "line_array": [] 
+};
+// line_array is populated with the block
+while (i<split.length) {
+  switch (split[i].charAt(0)) {
+      case ":":
+        //CALL: parseIndentation(parser_pos,contentlist,options) 
+        // creates a indentation tree node Indentation or tree node MathBlock 
+      break;
+      case "*":
+        //CALL: parseBulletList(parser_pos,contentlist,options) 
+        // creates a tree node BulletList (in 5.0 performed in /src/list)
+      break;
+      case "#":
+        //CALL: parseEnumList(parser_pos,contentlist,options) 
+        // creates a tree node BulletList (in 5.0 performed in /src/list)
+      break;
+      ...
+      default:
+      // (optional) split paragraphs if the TextBlock contains double \n
+  };
+  // parsing incremented the line index, so update i
+  i = parser_pos.index;
+  // tree node is parsed so init the line_array
+  parser_pos.line_array = [];
+}
+```
+The result of the parsing process is more or less an array the following tree nodes of the Abstract Syntax Tree AST:
 * AST Type: `TextBlock` 
 ```markdown
 this is a line 1 of a TextBlock 
