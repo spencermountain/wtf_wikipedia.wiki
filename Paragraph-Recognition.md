@@ -172,7 +172,7 @@ A tree node for `Paragraph` will be created with `createNode4AST("Paragraph")` a
                "type":nodeid
            };
      switch (nodeid) {
-        case "Paragraph":
+        case "Paragraph","BulletList","EnumList","TextBlock","Sentence":
            ast_node.contentlist = new ContentList()
         break;
         case "Section":
@@ -193,7 +193,7 @@ var n1 = createNode4AST("ItemBulletList",parseContentList("2 Teams with 11 playe
 var n2 = createNode4AST("ItemBulletList",parseContentList("3 referees"))
 ```
 
-The method `parseContentList()` decomposes a string in tree nodes of the AST. Parsing a `ContentList` or even `TextBlock` will not be necessary here in this example, because the item contain just one sentence. If the  item contains substructure of the AST e.g. a `TextBlock` then `parseContentList()` will be split the `TextBlock` into a `ContentList` of sentences. The basic example mentioned above will provide used again as parsing source of the wiki: 
+The method `parseContentList()` decomposes a string in tree nodes of the AST. Parsing a `ContentList` or even `TextBlock` will not be necessary in this example mentioned above, because the `TextBlock` contains just one sentence. If the  item contains substructure of the AST e.g. a `TextBlock` then `parseContentList()` will be split the `TextBlock` into a `ContentList` of sentences. The basic example mentioned above will provide used again as parsing source of the wiki: 
 ```markdown
 ==Soccer==
 The soccer game consists of the following components:
