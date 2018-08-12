@@ -5,19 +5,68 @@ The `ContentList` is the most generic element for Abstract Syntax Tree (AST). Th
 * a iteration over lines populate an array of line `line_array` until a specific content elements ends (e.g. a `TextBlock`, `List` (e.g. `BulletList`, `EnumList`), `InfoBox`, `Table`, `Indentation` or mathematical expression, ...
 * If the next line indicates, that the new content element starts (e.g. `TextBlock` ends and `BulletList` starts), then previously populated array of lines is concatenated and send to the appropriate message for parsing
 ```javascript
+let contentlist = new ContentList();
 let split = wiki.split("\n");
 let i=0;
 let line_array = [];
 while (i<split.length) {
   switch (split[i].charAt(0)) {
       case ":":
-         // aggregate all indentation as block
-         while ((i<split.length) && (split[i].length > 0) && (split[i].charAt(0) == ":")) {
-           line_array.push(split[i]);
-           i++
-         };
-         wiki_block = line_array.join("\n")
-         // parse indentation()
+         // check if line starts with ":<math>", "::<math>", ":::<math>", ...
+         // If "YES" aggregate line until closing math-tag </math> appears in line
+         if (split[i].match(/[:]+<math>/)) {
+            // handle block math expression
+            while ((i<split.length) && (split[i].length > 0) && (split[i].indexOf("</math>") < 0)) {
+              line_array.push(split[i]);
+              i++
+            };
+            let last_line = line_array[line_array.length-1];
+            //remove blanks, tabs, ... at end of line
+            last_line = last_line.replace(/[\s]+$/); 
+            // last_line = "some formula  </math> text after math expression"
+            let math_end = last_line.indexOf("</math>")+7; // 7 length "</math>"
+            if (last_line.indexOf("</math>")>=0) && (last_line.length > math_end)) {
+                 line_array[line_array.length-1] = last_line.substring(0,math_end);  
+                 // set last line to     "some formula  </math>" and append rest to new line 
+                 i = i-1;
+                 // replace the last line with the rest of line behind </math> 
+                 // for last_line = "some formula  </math> text after math expression"
+                 split[i] = last_line.substring(math_end+1,last_line.length);
+                 // split[i] = " text after math expression"
+                 // this will be added to next line_array because of i = i-1
+             }
+         } else {
+            // aggregate all indentation as block
+            while ((i<split.length) && (split[i].length > 0) && (split[i].charAt(0) == ":")) {
+              line_array.push(split[i]);
+              i++
+            };
+            wiki_block = line_array.join("\n")
+            // subtree of indentation could contain e.g. bullet lists 
+            /* 
+            : before bullet list
+            :* bullet list starts
+            :* next bullet list item
+            :* bullet list ends
+            : after bullet list indented TexBlock start
+            */
+            var indent = parseIndentation(section,wiki_block,options);
+            // CALL: parse indentation 
+            // parsing removes preceeding ":" per line and 
+            // parses the subtree of AST, i.e. parse the bullet list 
+            // and the preceeding and appended TextBlocks 
+            // consisting of one line only here.
+            /* 
+            before bullet list
+            * bullet list starts
+            * next bullet list item
+            * bullet list ends
+            after bullet list indented TexBlock start
+            */
+            // indent is itself a contentlist branching the Abstract Syntax Tree AST
+            contentlist.push(indent);
+              
+         }
       break;
       default:
   };
@@ -26,5 +75,4 @@ while (i<split.length) {
 }
 ...
 
-
-``Are all add
+```
