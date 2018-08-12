@@ -31,6 +31,7 @@ this is a line 3 of a TextBlock
 * this is a line 2 of a BulletList
 ```
 * AST Type: `TextBlock` 
+```markdown
 this is a line 1 of the next TextBlock
 this is a line 2 of the next TextBlock with inline math <math>k^2</math>
 ```
@@ -52,6 +53,7 @@ the following lines define a MathBlock as separate rendered line
 ```markdown
 this is the last line of the document 
 ```
+`parseBlock()` method of `ContentList` splits those blocks and call the appropriate parse method for AST treenode type. 
 
 ## Main Parsing Steps for ContentList
 * The parsing of Vicky document is based on the line split of the wiki source.
