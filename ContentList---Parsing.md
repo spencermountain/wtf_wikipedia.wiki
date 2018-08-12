@@ -26,7 +26,16 @@ The variable `split` is an array of lines and `wiki.split()` is method available
 ```javascript 
 split[i].charAt(0)
 ```
-Now we expand the idea mentioned above by a `while` iteration over the array of lines `split`. Furthermore we define an object `parser_pos` that stores the current index of lines, because parsing methods increment the index for the block end test and aggregation of lines in `line_array`.
+Now we expand the idea mentioned above by a `while` iteration over the array of lines `split`. Furthermore we define an object `parser_pos` that stores the current index of lines, because parsing methods increment the index for the block end test and aggregation of lines in `line_array`. After detection and parsing of a block end the `line_array` will be joined with 
+```javascript 
+let text_block = line_array.join("\n");
+```
+* a `TextBlock` will be decomposed into sentences (see Sentence parser in `/src/sentence`.
+* a `BulletList` will be decomposed into the items, wrapped with an opening and closing AST tree node. The code in `/src/section/list.js` can be used for that. Especially the regular expressions can be used.
+* a `EnumList` will be decomposed into the items, wrapped with an opening and closing AST tree node.
+* ...
+
+The parser position mention below is implemented as parameters (see 
 ```javascript 
 let contentlist = new ContentList()
 
@@ -98,6 +107,43 @@ the following lines define a MathBlock as separate rendered line
 this is the last line of the document 
 ```
 `parseBlock()` method of `ContentList` splits those blocks and call the appropriate parse method for AST treenode type. 
+
+## Create a Node for the AST
+The method `createNode4AST()` creates a very simple node for the Abstract Syntax Tree (AST) by returning a hash with just the `type` attribute. This AST node can be populated with additional attributes that may be relevant for generation of output formats. E.g. a `Section` needs a `title` and `depth` attribute as implemented in `/sec/section/index.js` l.40 with function `splitSections()`.
+
+```javascript
+  const createNode4AST = function(nodeid) {
+    return {
+               "type":nodeid
+           }
+  }
+```
+A tree node for `Section` will be created with `createNode4AST("Section")` and populated with more content parsed in the section body. The `contentlist` (is this equivalent to `templates` attribute in `section` hash??? or are these really templates). 
+
+A node-specific constructor could use `switch` command for adding type specific additional attributes.
+
+```javascript
+  const createNode4AST = function(nodeid) {
+     let ast_node = {
+               "type":nodeid
+           };
+     switch (nodeid) {
+        case "Paragraph","BulletList","EnumList","TextBlock","Sentence":
+           ast_node.contentlist = new ContentList()
+        break;
+        case "Section":
+           ast_node.title = "";
+           ast_node.depth = -1;
+           ast_node.templates = [];
+           ast_node.contentlist = new ContentList()
+        break;
+        default:
+    
+    }
+    return ast_node
+  }
+```
+
 
 ## Main Parsing Steps for ContentList
 * The parsing of Vicky document is based on the line split of the wiki source.
