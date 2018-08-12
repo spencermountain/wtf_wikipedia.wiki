@@ -61,7 +61,8 @@ const doSection = function(section, wiki, options) {
       type: 'paragraph',
       contentlist: new ContentList()
     };
-    // contentlist of a paragraph could contains different types of content element: "table", "list", "image", ...
+    // contentlist of a paragraphs could contain different types of content element: 
+    //.   "table", "list", "image", "math",...
     content = split[i] || '';
     // section is a parameter of doParagraph, so that references and citations can be handled
     // on deeper levels of parsing the AST and it is still possible to add references, citations 
@@ -182,7 +183,7 @@ A tree node for `Paragraph` will be created with `createNode4AST("Paragraph")` a
         default:
     
     }
-    return 
+    return ast_node
   }
 ```
 
