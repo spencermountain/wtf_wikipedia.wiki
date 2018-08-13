@@ -78,7 +78,8 @@ A node-specific constructor could use `switch` command for adding type specific 
            ast_node.contentlist = new ContentList()
         break;
         case "EnumList":
-           ast_node.enumtype = "arabic"; //used for output: > 1. 2. 3.  "alph" > a) b) c)  
+           ast_node.enumtype = "arabic"; //used for output: > 1. 2. 3.  
+           // enumtype = "alph" > a) b) c) - not used in release 5.0
            ast_node.contentlist = new ContentList()
         break;
         case "Section":
