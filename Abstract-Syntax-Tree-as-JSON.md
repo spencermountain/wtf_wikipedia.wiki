@@ -67,7 +67,7 @@ Wiki Page &gt;-&gt; `wtf_wikipedia.js` &gt;-&gt; AST &gt;-&gt; `ast2odf.js` &gt;
        },
        {
            "type":"math",
-           "value":'\sum_{k=1}^{n} k^2',
+           "value":"\\sum_{k=1}^{n} k^2",
            "children":[]
 
        },
