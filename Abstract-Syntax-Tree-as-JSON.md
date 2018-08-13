@@ -54,6 +54,45 @@ Wiki Page &gt;-&gt; `wtf_wikipedia.js` &gt;-&gt; AST &gt;-&gt; `ast2odf.js` &gt;
     ]
 }
 ```
+## Create a Node for the AST
+The method `createNode4AST()` creates a very simple node for the Abstract Syntax Tree (AST) by returning a hash with just the `type` attribute. This AST node can be populated with additional attributes that may be relevant for generation of output formats. E.g. a `Section` needs a `title` and `depth` attribute as implemented in `/sec/section/index.js` l.40 with function `splitSections()`.
+
+```javascript
+  const createNode4AST = function(nodeid) {
+    return {
+               "type":nodeid
+           }
+  }
+```
+A tree node for `Section` will be created with `createNode4AST("Section")` and populated with more content parsed in the section body. The `contentlist` (is this equivalent to `templates` attribute in `section` hash??? or are these really templates). 
+
+A node-specific constructor could use `switch` command for adding type specific additional attributes.
+
+```javascript
+  const createNode4AST = function(nodeid) {
+     let ast_node = {
+               "type":nodeid
+           };
+     switch (nodeid) {
+        case "Paragraph","TextBlock","BulletList","Sentence":
+           ast_node.contentlist = new ContentList()
+        break;
+        case "EnumList":
+           ast_node.enumtype = "arabic"; //used for output: > 1. 2. 3.  "alph" > a) b) c)  
+           ast_node.contentlist = new ContentList()
+        break;
+        case "Section":
+           ast_node.title = "";
+           ast_node.depth = -1;
+           ast_node.templates = [];
+           ast_node.contentlist = new ContentList()
+        break;
+        default:
+    
+    }
+    return ast_node
+  }
+```
 
 ## Branching in the AST - ContentList
 The main branching element for parsing the children is the `ContentList`. It decomposes the part of the wiki source in a sequence content elements (branches of the tree node). The elements in the content list can processed further and decomposed into sub trees by parsing the decomposed wiki text fragments. `ContentList` performes two abstract tasks:
