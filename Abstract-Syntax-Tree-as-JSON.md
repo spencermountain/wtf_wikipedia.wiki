@@ -21,7 +21,7 @@ const main = function(wiki, options) {
   };
   ...
 ```
-The root node of the AST is the `r` object. It is populated with the sections, citations, ... during parsing of the wiki source document.
+The root node of the AST is the `r` object. It is populated with the sections, citations, ... during parsing of the wiki source document. See method `createNode4AST()` for a generic approach.
 
 ## Storage of AST
 The downloaded Wiki sources of an article is stored in `wtf.wiki`. The wiki source text is processed into an abstract syntax tree that could be stored in `wtf.tree`. If developers want to export the JSON AST into a well formated text file use:
