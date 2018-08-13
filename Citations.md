@@ -11,7 +11,9 @@ The parsed result JSON `doc` that contains all parsed citation from the Wiki Mar
 
 ## Basic Concepts of Citation Management
 ```markdown
-This is a text about Swarm Intelligence<ref>Swarm Behaviour, SomeAuthor, (2009), SomeEditor, Publisher</ref> and other content. 
+This is a text about Swarm 
+Intelligence<ref>Swarm Behaviour, SomeAuthor, 
+(2009), SomeEditor, Publisher</ref> and other content. 
 ```
 ### Example as Introduction
 Parsing the document extracts the content inside the `ref`-tags and pushes the content into the `doc.citations` array. The desired output should be in plain text. 
