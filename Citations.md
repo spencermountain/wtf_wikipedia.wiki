@@ -50,7 +50,8 @@ A citation marker would like this `___CITE_label___` with a label, consisting of
 
 If we use the standard `ref-name` citation marker in the wiki source is will look like this
 ```wiki
-This is a text about Swarm Intelligence <ref name="SomeAuthor2009"/> and other content. 
+This is a text about Swarm 
+Intelligence <ref name="SomeAuthor2009"/> and other content. 
 ```
 **Remark:** This type of citation marker are currently removed in by the function `kill_xml()` in the file `/src/document/preProcess/kill_xml.js`.
 
