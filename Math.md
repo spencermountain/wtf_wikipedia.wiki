@@ -21,6 +21,8 @@ while (match = re_all.exec(scripttext)) {
   console.log(match[1]);
 }
 ```
+## Status for Handling Math Expressions in `wtf_wikipedia`
+### Version 5.0
 
 
 ## Inline Math and Display Math in Separate Lines
