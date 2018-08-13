@@ -48,6 +48,12 @@ This is a text about Swarm Intelligence ___CITE_SomeAuthor2009___ and other cont
 ```
 A citation marker would like this `___CITE_label___` with a label, consisting of `A-Za-z0-9\-`, so that the citations markers can replaced later in the output by a reference to a book or article in the approrpriate citation style (see [PanDoc Citation Management](https://github.com/shd101wyy/markdown-preview-enhanced/blob/master/docs/pandoc-bibliographies-and-citations.md)
 
+If we use the standard `ref-name` citation marker in the wiki source is will look like this
+```html
+This is a text about Swarm Intelligence <ref name="SomeAuthor2009"/> and other content. 
+```
+**Remark:** This type of citation marker are currently removed in by the function `kill_xml()` in the file `/src/document/preProcess/kill_xml.js`.
+
 **Remark:** The marker injection is currently necessary because parsing of references needs to preserve location in the text, where the literature was cited and the currently designed **parsers take strings as input**. Non-conflicting markers seems to be a workaround for this until the parsing of Abstract Syntax Tree allows the tree node generation at the time citation and reference detection. There might be better iterims solution. Please discuss and propose alternatives in this wiki prior to implementation, to minimize workload for implementation and deadends of development.
 
 ## Status of Citation Management in `wtf_wikipedia`
