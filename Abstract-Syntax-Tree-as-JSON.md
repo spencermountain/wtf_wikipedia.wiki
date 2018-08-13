@@ -39,10 +39,10 @@ Wiki Page &gt;-&gt; `wtf_wikipedia.js` &gt;-&gt; AST &gt;-&gt; `ast2odf.js` &gt;
 
 ```json
 {
-   language: "en",
-   domain: "wikiversity",
-   article: "Water",
-   ast: [
+   "language": "en",
+   "domain": "wikiversity",
+   "article": "Water",
+   "ast": [
        {
            "type":"page",
            "value":"",
