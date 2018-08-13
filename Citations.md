@@ -1,17 +1,62 @@
 
 # Citation Management
-The citations in the Wiki markdown are parsed by `wtf_wikipedia`.
-```javascript
-wtf.fetch("Swarm intelligence", 'en', function (wikimarkdown, page_identifier, lang_or_wikiid) {
-  var options = {
-    page_identifier:page_identifier,
-    lang_or_wikiid:lang_or_wikiid
-  };
-  var data = wtf.parse(wikimarkdown,options);
-  console.log(JSON.stringify(data, null, 2));
-});
+The citations/references integrated the Wiki markdown are parsed by `wtf_wikipedia` and the aggregraed references in the text can be accessed and exported from the generated document `doc` with `doc.json()` or `doc.toJSON()`.
+
+`wtf_wikipedia` does a great job for extracting citations and references from a given wiki markdown source.
+
+## Remark on Refactoring
+The following description is not implemented in `wtf_wikipedia 5.0` and serves as a basis for the software design process. Please feel free to adapt the content of this GitHub wiki and improve the description prior to implementation of the solution. In the sense of [Agile Software Developement](https://en.wikipedia.org/wiki/Agile_software_development) some code is inserted here for checking the basic concept, but the code should be regards more or less a pseudo code to understand the proposal. The code is not meant to be a **copy and paste** resource for the implementation.
+
+The parsed result JSON `doc` that contains all parsed citation from the Wiki Markdown article in `doc.citations`, which is an array of all collected citations during the `wtf.parse(...)`-Call.
+
+## Basic Concepts of Citation Management
+```markdown
+This is a text about Swarm Intelligence<ref>Swarm Behaviour, SomeAuthor, (2009), SomeEditor, Publisher</ref> and other content. 
 ```
-The JSON hash `data` contains all parsed citation from the Wiki Markdown article in `data.citations`, which is an array of all collected citations during the `wtf.parse(...)`-Call.
+### Example as Introduction
+Parsing the document extracts the content inside the `ref`-tags and pushes the content into the `doc.citations` array. The desired output should be in plain text. 
+```
+This is a text about Swarm Intelligence [1] and other content. 
+```
+or depending on the [Citation Style](https://en.wikipedia.org/wiki/Citation)
+```
+This is a text about Swarm Intelligence [SomeAuthor2009] and other content. 
+```
+References are added to wiki document in a different way than you might expect that from other citation management software like [Zotero](https://en.wikipedia.org/wiki/Zotero). Classically a bibliographic citation is a reference to a database record that defines a book, article, web page, or other published item by attributes, that allow other scientistic to validate statements and make scientific results [reproducible](https://en.wikipedia.org/wiki/Reproducibility). Authors in Wikipedia, Wikiversity, ... do not create a link to database entry of a book or article, they add the references completely at the location in wiki document were the citation is needed. The MediaWiki aggregates these references and lists the bibliography at the end of the document (by default) or at a location where a marker for injecting the bibliography is placed.
+
+* `wtf_wikipedia` extracts the references into JSON which allows the citation management within a database. 
+* a consequence of that is, that it is necessary to place a kind of unique marker at the place where `ref`-tags defined a reference to book or article.
+
+### Citation Markers Injection
+A citation marker is in the sense of an Abstract Syntax Tree (AST) a tree node `Cite` that contains an unique identifier for a reference in JSON database of citations. The unique identier could be
+* the array index (not recommended, if citations sorted alphabetically), better to store a counter value, that is incremented for all parsed references in `cite.id = cite_counter()`.
+* the `ref`-tags are removed by the parser, so a `Cite` node must be inserted in the AST on the sentence level of parsing (see `ContentList` proposal).
+* as an interims solution of citation could be replaced by marker (e.g. `___CITE_1___` or `___CITE_SomeAuthor2009___`) that do not create conflicts with other parsing processes that follow. 
+
+The citation marker injection was not implemented in `wtf_wikipedia` release 5.0 and its software design process and parsing issues can be defined in this GitHub-Wiki prior to implementation. A solid software design could reduce the workload of implementation and especially for Spencer Kelly who implemented most of it.
+
+The result of the citation marker injection of the example mentioned above would look like this:
+```
+This is a text about Swarm Intelligence ___CITE_1___ and other content. 
+```
+or 
+```
+This is a text about Swarm Intelligence ___CITE_SomeAuthor2009___ and other content. 
+```
+A citation marker would like this `___CITE_label___` with a label, consisting of `A-Za-z0-9\-`, so that the citations markers can replaced later in the output by a reference to a book or article in the approrpriate citation style (see [PanDoc Citation Management](https://github.com/shd101wyy/markdown-preview-enhanced/blob/master/docs/pandoc-bibliographies-and-citations.md)
+
+**Remark:** The marker injection is currently necessary because parsing of references needs to preserve location in the text, where the literature was cited and the currently designed **parsers take strings as input**. Non-conflicting markers seems to be a workaround for this until the parsing of Abstract Syntax Tree allows the tree node generation at the time citation and reference detection. There might be better iterims solution. Please discuss and propose alternatives in this wiki prior to implementation, to minimize workload for implementation and deadends of development.
+
+## Status of Citation Management in `wtf_wikipedia`
+### Version 5.0
+The parsing of references/citation are called in `/src/section/index.js` in the `doSection()` method
+```javascript
+const doSection = function(section, wiki, options) {
+  ...
+  //parse the <ref></ref> tags
+  wiki = parse.references(section, wiki, options);
+  ...
+```
 
 ## Parsing Citations/References
 If you want to analyse how `wtf_wikipedia` parses the citations you should look at `/src/section/references.js`. The parsing process is part of section parsing method for the section body
