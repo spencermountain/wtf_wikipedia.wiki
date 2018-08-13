@@ -7,7 +7,7 @@ Parsing content elements into a `ContentList` can be performed on different leve
 * on **sentence level** decomposing a sentence in sentence parts, inline citations, inline math, inline icons, ... . In this sense a sentence is a concatenation of content element. Especially citations have a specific location in the text and even in plain text a citation could be inserted with `[3]` for referencing the bibliography.
 
 ## Remark on Refactoring
-The following description is not implemented in `wtf_wikipedia 5.0` and serves as a basis for the software design process. Please feel free to adapt the content of this GitHub wiki and improve the description prior to implementation of the solution.
+The following description is not implemented in `wtf_wikipedia 5.0` and serves as a basis for the software design process. Please feel free to adapt the content of this GitHub wiki and improve the description prior to implementation of the solution. In the sense of [Agile Software Developement](https://en.wikipedia.org/wiki/Agile_software_development) some code is inserted here for checking the basic concept, but the code should be regards more or less a pseudo code to understand the proposal. The code is not meant to be a **copy and paste** resource for the implementation.
 
 ## Introduction to Block Level Parsing - ContentList
 The following list describes the block level parsing of `ContentList`. Assume we wiki source like this:
