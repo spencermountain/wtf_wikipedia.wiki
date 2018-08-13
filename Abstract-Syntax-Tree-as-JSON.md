@@ -44,31 +44,31 @@ Wiki Page &gt;-&gt; `wtf_wikipedia.js` &gt;-&gt; AST &gt;-&gt; `ast2odf.js` &gt;
    article: "Water",
    ast: [
        {
-           type:"page",
-           value:"",
-           children:[
+           "type":"page",
+           "value":"",
+           "children":[
               {
-                   type:"sentence",
-                   value:"My first sentence.",
-                  children:[]
+                   "type":"sentence",
+                   "value":"My first sentence.",
+                  "children":[]
              },
            {
-                   type:"sentence",
-                   value:"My Second sentence.",
-                  children:[]
+                   "type":"sentence",
+                   "value":"My Second sentence.",
+                  "children":[]
              },
           ]
        },
        {
-           type:"title",
-           value:"My Title",
-           children:null
+           "type":"title",
+           "value":"My Title",
+           "children":null
 
        },
        {
-           type:"math",
-           value:"\sum_{k=1}^{n} k^2",
-           children:[]
+           "type":"math",
+           "value":'\sum_{k=1}^{n} k^2',
+           "children":[]
 
        },
     ]
