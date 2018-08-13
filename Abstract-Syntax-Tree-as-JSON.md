@@ -37,7 +37,7 @@ The following example is currently not an available feature in `wtf_wikipedia`. 
 
 Wiki Page &gt;-&gt; `wtf_wikipedia.js` &gt;-&gt; AST &gt;-&gt; `ast2odf.js` &gt;-&gt; Open Document Format 
 
-```javascript
+```json
 {
    language: "en",
    domain: "wikiversity",
