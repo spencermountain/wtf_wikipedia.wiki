@@ -14,8 +14,14 @@ Developers can could assign themselves for the developement of the milestone or 
 * on **"FORK"**, which means that it will not be part of the software design of `wtf_wikipedia` and Spencer as the maintainer recommends to fork `wtf_wikipedia` for that purpose.  
 
 ## Workpackages - Proposed
+This section contains proposed workpackages from other developers that are discussed in GitHub/Issues
+* AST Tree Node generation
+* Implementation and refactoring for implementation of `ContentList`
+
 
 ## Workpackages - GO
+This section contains workpackages, that are set on GO by the `wtf_wikipedia` maintainer and for which developers can assigned themselvers as a ToDo. Please add a propective time span you need as developer, so that other developers can see when to expect a solution or whom to contact when someone else wants to contribute to that workpackage as well:
+
 
 ## Workpackages - FORK
 The forked repository are listed here if developers too if developers already the fork. An description was added why a FORK was recommended in comparision to an integration of the feature request into `wtf_wikipedia`.
