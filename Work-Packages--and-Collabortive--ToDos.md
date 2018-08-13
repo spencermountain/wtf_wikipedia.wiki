@@ -7,8 +7,8 @@ You can add TODO Assignment in the GitHub Wiki after discussion in issues. Decom
 
 After discussion in Issues a wikipage can be used to summerize fragemented comments, solutions and workarounds in a GitHub Wiki page and create a corresponding ToDo on this page.
 Developers can could assign themselves for the developement of the milestone or workpackage. Developers can propose workpackages and the maintainer `spencermountain` sets the workpackage 
-* on "GO" or 
-* on "FORK", which means that it will not be part of the software design of `wtf_wikipedia` and Spencer as the maintainer recommends to fork `wtf_wikipedia` for that purpose.  
+* on **"GO"** or 
+* on **"FORK"**, which means that it will not be part of the software design of `wtf_wikipedia` and Spencer as the maintainer recommends to fork `wtf_wikipedia` for that purpose.  
 
 ## Workpackages - Proposed
 
