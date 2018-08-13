@@ -54,3 +54,8 @@ Wiki Page &gt;-&gt; `wtf_wikipedia.js` &gt;-&gt; AST &gt;-&gt; `ast2odf.js` &gt;
     ]
 }
 ```
+
+## Branching in the AST - ContentList
+The main branching element for parsing the children is the `ContentList`. It decomposes the part of the wiki source in a sequence content elements (branches of the tree node). The elements in the content list can processed further and decomposed into sub trees by parsing the decomposed wiki text fragments. `ContentList` performes two abstract tasks:
+* **block level:** decomposition into `Paragraph`, `Table`, `EnumList`, `BulletList`, `MathBlock`, ...
+* **sentence level:** decomposition into sentence fragments `Bold`, `Italics`, `Underline`, `MathInline`, `ImageInline` (like icons), ...
