@@ -49,7 +49,7 @@ This is a text about Swarm Intelligence ___CITE_SomeAuthor2009___ and other cont
 A citation marker would like this `___CITE_label___` with a label, consisting of `A-Za-z0-9\-`, so that the citations markers can replaced later in the output by a reference to a book or article in the approrpriate citation style (see [PanDoc Citation Management](https://github.com/shd101wyy/markdown-preview-enhanced/blob/master/docs/pandoc-bibliographies-and-citations.md)
 
 If we use the standard `ref-name` citation marker in the wiki source is will look like this
-```html
+```wiki
 This is a text about Swarm Intelligence <ref name="SomeAuthor2009"/> and other content. 
 ```
 **Remark:** This type of citation marker are currently removed in by the function `kill_xml()` in the file `/src/document/preProcess/kill_xml.js`.
