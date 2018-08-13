@@ -1,6 +1,6 @@
 The `documentation first principle` should allow other developers joining the software design process prior to implementation and share the workload and development in a team. Different developers identify different pitfalls and see may other workarounds for issues and feature requests. Some decisions can be very costly in developement time. This wiki page tries to reduced the time by team assignment of workpackages. Spencer Kelly, the maintainer of  `wtf_wikipedia`  mentioned in the README.md that the parsing task of `wtf_wikipedia` can be handled in a team of developers. So the route is 
 
-* to make it easy that other developers can understand the code - use the Wiki for adding comprehensive page or improve existing page. 
+* to make it easy that other developers can understand the code - use the Wiki for adding comprehensive documentation or improve existing pages. 
 * Assign for workpackage that you will be able to contribute to `wtf_wikipedia`
 
 You can add TODO Assignment in the GitHub Wiki after discussion in issues. Decompose a major milestone in smaller workpackage as ToDos. Spencer Kelly as maintainer gives his assessement by labeling issues.
