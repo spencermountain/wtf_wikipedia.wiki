@@ -34,6 +34,7 @@ A citation marker is in the sense of an Abstract Syntax Tree (AST) a tree node `
 * the array index (not recommended, if citations sorted alphabetically), better to store a counter value, that is incremented for all parsed references in `cite.id = cite_counter()`.
 * the `ref`-tags are removed by the parser, so a `Cite` node must be inserted in the AST on the sentence level of parsing (see `ContentList` proposal).
 * as an interims solution of citation could be replaced by marker (e.g. `___CITE_1___` or `___CITE_SomeAuthor2009___`) that do not create conflicts with other parsing processes that follow. 
+* an other alternative is to use the standard citation markers e.g. in a Wikipedia source. If your already inserted a new citation in a wiki article with a `ref`-tag wiki authors may need the reference to the book twice in one wiki article. To avoid a multiple listing of one book or article in the reference list at the end of the document in the wiki source the following code is used.
 
 The citation marker injection was not implemented in `wtf_wikipedia` release 5.0 and its software design process and parsing issues can be defined in this GitHub-Wiki prior to implementation. A solid software design could reduce the workload of implementation and especially for Spencer Kelly who implemented most of it.
 
@@ -58,6 +59,10 @@ const doSection = function(section, wiki, options) {
   //parse the <ref></ref> tags
   wiki = parse.references(section, wiki, options);
   ...
+```
+The version removes citation markers in `kill_xml()` method. If you want play around with citation marker replacement, you must comment out especially the citation marker removal that eliminates citation in the form of
+```html
+<ref name="SomeAuthor2009"></ref>  or <ref name="SomeAuthor2009"/>
 ```
 
 ## Parsing Citations/References
