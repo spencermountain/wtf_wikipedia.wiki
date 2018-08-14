@@ -38,7 +38,7 @@ var wtf = require('wtf_wikipedia');
 
 // Fetch the article about '3D Modelling' in english Wikiversity from the domain https://en.wikiversity.org
 // call the API and process the  markup 'pWikiSource' in the callback function of the API
-wtf.from_api('3D Modelling', 'enwikiversity', function(pWikiSource) {
+wtf.fecth('3D Modelling', 'enwikiversity', function(pWikiSource) {
   // do something with wiki markup return by the callback function in the parameter pWikiSource (String)
 });
 ```
