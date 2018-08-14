@@ -150,8 +150,9 @@ If you want to create new additional export formats, [try PanDoc document conver
 ### Workflow for new Exports
 The following sections describe the definition of a new export format in 4-5 steps:
 
-* (1) Create directory for new output format in `/src/output` e.g. `/src/output/odf` for Open Document Format for Office suites.
-* (2) Clone e.g. the export libraries from LaTeX and adapt them to your new export format.
+* (1) Create directory for new method for the output format in `/src/` for all tree nodes in the Abstract Syntax Tree (AST) e.g. `/src/document/`, `/src/section/`, `/src/list/`, `/src/math/`  colled `toOdf()` for Open Document Format for Office suites.
+* (2) Look at the other export methods e.g. to LaTeX `toLatex()` or to `toHtml()` and adapt them to your new export format. 
+* (3) @spencermountain created a mapper to new format names that allows the functions to be called `html()`,  `latex()` or `markdown()`. this allows the recursive call of method by `ouptut("html")`
 * (3) require the new export format in `/src/index.js` e.g. by
 ```javascript
 const odf     = require('./output/odt');
