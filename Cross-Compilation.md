@@ -1,5 +1,10 @@
-# Cross Compilation of Wiki Source
-The library offers cross compilation into other formats.
+The Cross Compilation of Wiki Source converts the downloaded wiki markdown string into another format that can be handle in a 
+* database with JSON output,
+* HTML or [RevealJS](https://niebert.github.io/Wiki2Reveal)
+* Markdown,
+* LaTeX,
+* ...
+for furhter editing and processing of the document. The library `wtf_wikiepedia` offers cross compilation into the  formats `JSON`, `HTML`, `MarkDown` and `LaTeX`.
 
 ## Plain Text Export
 
