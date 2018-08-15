@@ -80,7 +80,10 @@ const doSection = function(section, wiki, options) {
 
 
 ## ContentList 
-In an object-oriented view `Paragraph` and `Section` classes extend the class `ContentList`. The `Section` class has a content list for store paragraphs only, while a paragraph is just a `contentlist` but does not have `section.title` and `section.depth` attribute. The difference mainly appear if the output is rendered e.g. in LaTeX or HTML.
+In an object-oriented view `Paragraph` and `Section` classes extend the class `ContentList`. The `Section` class has a content list for storing paragraphs only, while a paragraph is just a `contentlist` but does not have `section.title` and `section.depth` attribute. The difference mainly appear if the output is rendered e.g. in LaTeX or HTML.
+```html
+<p>My pargraph rendered in HTML</p>
+```
 
 So the object `ContentList` could be generate in a following way:
 * Create a subdirectory `src/contentlist` 
