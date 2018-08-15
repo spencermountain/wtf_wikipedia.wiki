@@ -15,6 +15,12 @@ var wtf = require('wtf_wikipedia');
 wtf.fetch('Toronto', 'en', function(pWikiSource) {
   // do something with wiki markup return by the callback function in the parameter pWikiSource (String)
 });
+
+wtf.fecth('Water', 'enwikiversity', function(pWikiSource) {
+  // do something with wiki markup return by the callback function in the parameter pWikiSource (String)
+  // Source represents the content of https://en.wikiversity.org/wiki/Water
+});
+
 ```
 **Remark:** To distinguish local variables from parameters of functions a preceeding `p` can used to indicate that (e.g. `pWikiSource`). This denomination of parameters variables is just a support for reading the code without any impact on the Javascript interpretation of code.
 
@@ -54,7 +60,7 @@ If you want to fetch Wiki markdown with a different language (e.g. german Wikive
 * `dewikivoyage`: https://de.wikivoyage.org'
 
 ## Extended Wiki ID in site_map.js
-In previous versions of `wtf_wikipedia` the wiki identifier (`wikiid`) used for `Wikipedia` the product specification `wiki`. To be consistent with wiki product specification part in the domain name `wikipedia` the following wiki IDs are added to list of Wiki ID mapping (defined in the folder `src/data/site_map.js`).
+In previous versions of `wtf_wikipedia` the wiki identifier (`wikiid`) used for `Wikipedia` the product specification `wiki`. To be consistent with wiki product specification part in the domain name `wikipedia` the following wiki IDs are added to list of Wiki ID mapping (defined in the folder `/src/data/site_map.js`).
 
 * `enwikipedia`: https://en.wikipedia.org
 * `dewikipedia`: https://de.wikipedia.org
