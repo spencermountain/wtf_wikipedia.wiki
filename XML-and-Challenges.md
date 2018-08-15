@@ -87,7 +87,7 @@ The following part is a part of the Abstract Syntax Tree (AST) representing the 
            "children":[
               {
                    "type":"sentence",
-                   children":[
+                   "children":[
                         {
                            "type":"text",
                            "value":"Considering the next ... defined as ",
