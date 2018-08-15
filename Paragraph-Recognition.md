@@ -37,7 +37,7 @@ Especially when the preceeding text `The soccer game ...` must appear logically 
 The key challenges is anyway to preserve the order of content elements in a `Section` or `Paragraph` object. 
 
 ## Proposed Steps to implement Paragraphs
-* change `doSection()` 
+* change `doSection()` in file `/src/section/index.js`:
 ```javascript
 const paragraph_reg = /\n[\s]*\n[\n\s]+/g; // two or more newline -> one pargraph
 //const paragraph_reg = /\n[\s\S]*\n/g; // just 2 newline with optional blanks,tabs, ... between \n
