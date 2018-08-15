@@ -65,6 +65,8 @@ const doSection = function(section, wiki, options) {
   //parse-math inline "<math>...</math>" and block ":<math>...</math>"
   // and tokenize the mathematical LaTeX expression and store LaTeX Code.
   wiki = parse.math(section, wiki, options);
+  ...
+}
 ```
 
 ## Token to AST Tree Node
