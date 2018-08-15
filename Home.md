@@ -7,7 +7,7 @@
 * [Wiki2Reveal](https://niebert.github.io/Wiki2Reveal) as online demo to create dynamically from Wiki source text a reveal presentation.
 
 # Download of Wiki Markdown
-If you just want the source text of an MediaWiki article, call the API in the browser. The following example just download an article about Toronto from the english Wikiversity.
+If you just want the source text of an MediaWiki article, call the API in the browser. The following example just downloads an article about [Toronto from the english Wikipedia](https://en.wikipedia.org/wiki/Toronto) and the [learning resource about Water from english Wikiversity](https://en.wikiversity.org/wiki/Water).
 ```javascript
 var wtf = require('wtf_wikipedia');
 
@@ -19,6 +19,7 @@ wtf.fetch('Toronto', 'en', function(pWikiSource) {
 wtf.fecth('Water', 'enwikiversity', function(pWikiSource) {
   // do something with wiki markup return by the callback function in the parameter pWikiSource (String)
   // Source represents the content of https://en.wikiversity.org/wiki/Water
+  console.log(pWikiSource)
 });
 
 ```
