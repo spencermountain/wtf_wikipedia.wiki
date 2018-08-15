@@ -105,6 +105,8 @@ The following part is a part of the Abstract Syntax Tree (AST) representing the 
 ```
 The LaTeX code for the mathematical expression is stored in the JSON accessible with the array index and output generation will be 
 
+## Bold, Italics, Underline
+Bold, Italics, Underline are processed in `/src/sentence/Sentence.js`. These format settings can wrap a paragraph and therefore multiple sentences or just parts of a sentence that are formatted e.g. bold. Are bold settings allowed if the wrap multiple sentences? In a MediaWiki it would be OK but it is not a good practice of writing articles. If `wtf_wikipedia` wants to support multiple sentence in bold, senctence has to inherit format settings from `Paragraph` or `TextBlocks` (both not implemented in 5.0 as tree nodes in the AST) 
 
 ## Remove Newlines in Mathematical Expressions
 First step to make parsing of mathematical expression robust can also be a removal of newlines in the mathematical expressions by:
