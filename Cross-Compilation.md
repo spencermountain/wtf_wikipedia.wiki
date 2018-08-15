@@ -11,7 +11,7 @@ for furhter editing and processing of the document. The library `wtf_wikiepedia`
 `wtf_wikipedia` also offers a plaintext method, that returns only paragraphs of nice text, and no junk:
 
 ```javascript
-wtf.from_api('Toronto Blue Jays', 'en', function(pWikiSource) {
+wtf.fetch('Toronto Blue Jays', 'en', function(pWikiSource) {
   var text = wtf.plaintext(pWikiSource);
   // "The Toronto Blue Jays are a Canadian professional baseball team..."
 });
@@ -21,7 +21,7 @@ wtf.from_api('Toronto Blue Jays', 'en', function(pWikiSource) {
 `wtf_wikipedia` also offers a markdown method, that returns converted into MarkDown syntax. The following code downloads the [article about 3D Modelling](https://en.wikiversity.org/wiki/3D_Modelling) from the english Wikiversity:
 
 ```javascript
-wtf.from_api('3D Modelling', 'enwikiversity', function(pWikiSource) {
+wtf.fetch('3D Modelling', 'enwikiversity', function(pWikiSource) {
   var text = wtf.markdown(pWikiSource);
   // converts the Wikiversity article about "3D Modelling"
   // from the english domain https://en.wikiversity.org
@@ -33,7 +33,7 @@ wtf.from_api('3D Modelling', 'enwikiversity', function(pWikiSource) {
 `wtf_wikipedia` also offers a HTML method, that returns converted article into HTML syntax. The following code downloads the [article about 3D Modelling](https://en.wikiversity.org/wiki/3D_Modelling) from the english Wikiversity:
 
 ```javascript
-wtf.from_api('3D Modelling', 'enwikiversity', function(pWikiSource) {
+wtf.fetch('3D Modelling', 'enwikiversity', function(pWikiSource) {
   var text = wtf.html(pWikiSource);
   // converts the Wikiversity article about "3D Modelling"
   // from the english domain https://en.wikiversity.org
@@ -45,7 +45,7 @@ wtf.from_api('3D Modelling', 'enwikiversity', function(pWikiSource) {
 `wtf_wikipedia` also offers a LaTeX method, that returns converted article into LaTeX syntax. The following code downloads the [article about 3D Modelling](https://en.wikiversity.org/wiki/3D_Modelling) from the english Wikiversity:
 
 ```javascript
-wtf.from_api('3D_Modelling', 'enwikiversity', function(pWikiSource) {
+wtf.fetch('3D_Modelling', 'enwikiversity', function(pWikiSource) {
   var text = wtf.latex(pWikiSource);
   // converts the Wikiversity article about "3D Modelling"
   // from the english domain https://en.wikiversity.org
@@ -53,9 +53,9 @@ wtf.from_api('3D_Modelling', 'enwikiversity', function(pWikiSource) {
 });
 ```
 ## Preprocessing of Wiki Markdown
-`wtf.from_api()`-Call fetches the Wiki Markdown from the MediaWiki. After downloading some preprocessing might be helpful for further improvement of the cross-compilation of the source text from the MediaWiki. The following example shows how `wtf.wikiconvert` can be used to perform some basic operations.
+`wtf.fetch()`-Call fetches the Wiki Markdown from the MediaWiki. After downloading some preprocessing might be helpful for further improvement of the cross-compilation of the source text from the MediaWiki. The following example shows how `wtf.wikiconvert` can be used to perform some basic operations.
 ```javascript
-wtf.from_api(title, 'en', function (wikimarkdown, page_identifier, lang_or_wikiid) {
+wtf.fetch(title, 'en', function (wikimarkdown, page_identifier, lang_or_wikiid) {
   var options = {
     page_identifier:page_identifier,
     lang_or_wikiid:lang_or_wikiid
@@ -102,7 +102,6 @@ const odf     = require('./output/odt');
    and extend the module exports at the very end of  the export libraries
 ```javascript
 module.exports = {
-  from_api: from_api,
    ...
   odf: odf,
   ...		
@@ -270,14 +269,13 @@ After adding the last line for the new export format, the code for cross-compila
 
 ```javascript
 module.exports = {
-  from_api: from_api,
+  fetch: fetch,
   plaintext: plaintext,
   markdown: markdown,
   html: html,
   latex: latex,
   version: version,
   custom: customize,
-  wikiconvert: wikiconvert,
   parse: (str, obj) => {
     obj = obj || {};
     obj = Object.assign(obj, options); //grab 'custom' persistent options
