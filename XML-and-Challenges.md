@@ -30,12 +30,13 @@ A first solution in previous version and 5.0 of `wtf_wikipedia` is to remove XML
 ## Tokenizer
 A `Tokenizer` replaces problematic XML objects like `ref`-tags or `math`-tags by tokens and stores the references or mathematical expression the generated JSON of `wtf_wikipedia`
 ```javascript
-var math_expr = [
+doc.math_expr = [
    "  \sum_{k=1}^{n} k^2\n  + n^3  ",
    "12 : 4 = 3",
    "24\n: 4 = 6" 
 ] 
 ``` 
+A parser for mathematical expression will push the LaTeX code into the JSON of `Document` object.
 The source text will be modified by 
 ```markdown
 ...
@@ -52,6 +53,19 @@ and without tokenize the math expression this line is
 interpreted as an indentation.
 ```
 The tokenizer is a workaround to allow parsing of string elements in the current available structure defined by the maintainer of `wtf_wikipedia`. For a bottom-up analysis (Compiler Theory) will create tree node during parsing for parsed elements, but for know at version 5.0 it seems to be an option to move forward. 
+
+Parsing of mathematical expression and tokenize these expressions can be perform on the section level in release 5.0 after parsing the XML templates (see `/src/section/index.js` at l.18 ff. method `doSection()`)
+```javascript
+const doSection = function(section, wiki, options) {
+  wiki = parse.xmlTemplates(section, wiki, options);
+  // //parse the <ref></ref> tags
+  wiki = parse.references(section, wiki, options);
+  //parse-out all {{templates}}
+  wiki = parse.templates(section, wiki, options);
+  //parse-math inline "<math>...</math>" and block ":<math>...</math>"
+  // and tokenize the mathematical LaTeX expression and store LaTeX Code.
+  wiki = parse.math(section, wiki, options);
+```
 
 ## Token to AST Tree Node
 The tokens for mathematical expressions `___MATH_1___` can be replaced later at the sentence level into `MathInline` tree node as an element of a `ContentList` splitting a sentence into its content elements.
