@@ -73,8 +73,40 @@ const doSection = function(section, wiki, options) {
 ## Token to AST Tree Node
 The tokens for mathematical expressions `___MATH_1___` can be replaced later at the sentence level into `MathInline` tree node as an element of a `ContentList` splitting a sentence into its content elements.
 
-On the sentence level the token `___MATH_1___` is replace by `ContentList` like:
-
+On the sentence level the token `___MATH_1___` is replace by `Sentence` as `ContentList` like:
+```markdown
+Considering the next mathematical expression of an arithmetic task
+to devide 12 by 4, which is equal to 3 as inline math 
+will be defined as ___MATH_1___.
+```
+The following part is a part of the Abstract Syntax Tree (AST) representing the following sentence:
+```json
+       {
+           "type":"sentence",
+           "value":"",
+           "children":[
+              {
+                   "type":"sentence",
+                   children":[
+                        {
+                           "type":"text",
+                           "value":"Considering the next ... defined as ",
+                           "children":[]
+                        },
+                        {
+                           "type":"mathinline",
+                           "value":"12 : 4 = 3",
+                           "children":[]
+                        },
+                        {
+                           "type":"text",
+                           "value":".",
+                           "children":[]
+                        }
+                   ]
+             }
+      }
+```
 The LaTeX code for the mathematical expression is stored in the JSON accessible with the array index and output generation will be 
 
 
