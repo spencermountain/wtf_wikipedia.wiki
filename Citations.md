@@ -74,7 +74,8 @@ The version removes citation markers in `kill_xml()` method (see `/src/document/
 See `/src/document/preProcess/kill_xml.js` l.10:
 ```javascript 
   //only kill ref tags if they are selfclosing
-  wiki = wiki.replace(/ ?< ?(ref) [a-zA-Z0-9=" ]{2,100}\/ ?> ?/g, ' '); //<ref name="asd"/>
+  wiki = wiki.replace(/ ?< ?(ref) [a-zA-Z0-9=" ]{2,100}\/ ?> ?/g, ' '); 
+  // removes tags like <ref name="asd"/> but not <ref name='asd'/> in 5.0 - not used/allowed??
 ```
 
 ## Parsing Citations/References
