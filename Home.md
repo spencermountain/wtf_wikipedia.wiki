@@ -16,7 +16,7 @@ wtf.fetch('Toronto', 'en', function(pWikiSource) {
   // do something with wiki markup return by the callback function in the parameter pWikiSource (String)
 });
 
-wtf.fecth('Water', 'enwikiversity', function(pWikiSource) {
+wtf.fetch('Water', 'enwikiversity', function(pWikiSource) {
   // do something with wiki markup return by the callback function in the parameter pWikiSource (String)
   // Source represents the content of https://en.wikiversity.org/wiki/Water
   console.log(pWikiSource)
