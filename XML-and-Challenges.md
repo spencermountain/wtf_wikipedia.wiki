@@ -12,13 +12,42 @@ the following lines define a MathBlock as separate rendered line
   \sum_{k=1}^{n} k^2
   + n^3  
 </math> 
+```
+One problem of an line oriented parsing is, that inside the XML definitions, the regular syntax of wiki markdown is not applicable. Especially the wiki markdown is not pure syntax. Within the XML tag `math` the expression has to follow the LaTeX syntax with its own grammar. The following example shows how a simple arithmetic division within a math-tag could violate a simple line oriented parsing using just the `first character` of the line for check which object of an Abstract Syntax Tree (here `Indentation`) should be generate from the parser. 
+```
 the next to lines of the document are indented (text block shifted right). 
 : this is a line 1 of an Indentation
 : this is a line 2 of an Indentation
 Considering the next mathematical expression of an arithmetic task
 to devide 12 by 4, which is equal to 3 as inline math 
 will be defined as <math>12 : 4 = 3</math>. Inside the MathInline we can 
-have new lines that corrupt the line oriented parsing. With <math>12
-: 4 = 3 </math> and without tokenize the math expression this line is 
+have new lines that corrupt the line oriented parsing. With <math>24
+: 4 = 6 </math> and without tokenize the math expression this line is 
 interpreted as an indentation.
 ```
+A first solution in previous version and 5.0 of `wtf_wikipedia` is to remove XML-tags by `kill_xml.js`. Mathematical expression will be removed to accomplish a robust parser.
+
+A `Tokenizer` replaces problematic XML objects like `ref`-tags or `math`-tags by tokens and stores the references or mathematical expression the generated JSON of `wtf_wikipedia`
+```javascript
+var math_expr = [
+   "  \sum_{k=1}^{n} k^2\n  + n^3  ",
+   "12 : 4 = 3",
+   "24\n: 4 = 6" 
+] 
+``` 
+The source text will be modified by 
+```markdown
+...
+the following lines define a MathBlock as separate rendered line
+:___MATH_0___ 
+the next to lines of the document are indented (text block shifted right). 
+: this is a line 1 of an Indentation
+: this is a line 2 of an Indentation
+Considering the next mathematical expression of an arithmetic task
+to devide 12 by 4, which is equal to 3 as inline math 
+will be defined as ___MATH_1___. Inside the MathInline we can 
+have new lines that corrupt the line oriented parsing. With ___MATH_2___ 
+and without tokenize the math expression this line is 
+interpreted as an indentation.
+```
+The tokenizer is a workaround to allow parsing of string elements in the current available structure defined by the maintainer of `wtf_wikipedia`. For a bottom-up analysis (Compiler Theory) will create tree node during parsing for parsed elements, but for know at version 5.0 it seems to be an option to move forward. 
