@@ -71,3 +71,29 @@ const doSection = function(section, wiki, options) {
 
 ## Token to AST Tree Node
 The tokens for mathematical expressions `___MATH_1___` can be replaced later at the sentence level into `MathInline` tree node as an element of a `ContentList` splitting a sentence into its content elements.
+
+## Remove Newlines in Mathematical Expressions
+First step to make parsing of mathematical expression robust can also be a removal of newlines in the mathematical expressions by:
+```javascript
+this.removeMathNewlines = function(wikicode) {
+	console.log("replaceMathNewLines() "+wikicode);
+	if (wikicode) {
+		//var vSearch = /(<math[^>]*?>)(.*?)(<\/math>)/gi;
+		var vSearch = /(<math>)(.*?)(<\/math>)/gi;
+		var vResult;
+		var vCount =0;
+		console.log("wikicode defined");
+		while (vResult = vSearch.exec(pWikiCode)) {
+			vCount++;
+			console.log("Math Expression "+vCount+": '" + vResult[1] + "' found");
+			var vFound = vResult[1];
+			var vReplace = vFound.replace(/\n/g," ");
+			// replace vFound in wikicode by vReplace
+			this.replaceString(wikicode,vFound,vReplace);
+		};
+	}
+	return wikicode
+}
+
+```
+Newlines might be valuable for comprehension of the mathematical formula and therefore should preserved especially in the exported LaTeX code even if the removed newlines do not have an impact on how the mathematical expression is rendered.
