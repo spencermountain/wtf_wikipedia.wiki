@@ -72,6 +72,8 @@ const doSection = function(section, wiki, options) {
 ## Token to AST Tree Node
 The tokens for mathematical expressions `___MATH_1___` can be replaced later at the sentence level into `MathInline` tree node as an element of a `ContentList` splitting a sentence into its content elements.
 
+To understand what a `Tokenizer` does in a lexical analysis see [Lexical Analysis - Tokenizer](https://en.wikipedia.org/wiki/Lexical_analysis#Tokenization)
+
 ## Remove Newlines in Mathematical Expressions
 First step to make parsing of mathematical expression robust can also be a removal of newlines in the mathematical expressions by:
 ```javascript
