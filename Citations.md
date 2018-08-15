@@ -68,7 +68,7 @@ const doSection = function(section, wiki, options) {
   ...
 ```
 The version removes citation markers in `kill_xml()` method (see `/src/document/preProcess/kill_xml.js`). If you want play around with citation marker replacement, you must comment out especially the citation marker removal that eliminates citation in the form of
-```html
+```markdown
 <ref name="SomeAuthor2009"></ref>  or <ref name="SomeAuthor2009"/>
 ```
 See `/src/document/preProcess/kill_xml.js` l.10:
@@ -108,7 +108,7 @@ The replacement inserts all cited literature in the bibliography.
 **Conclusion:** A solution for the citation management could be a `citation.js` for all output formats in `/src/output` (e.g. `/src/output/latex/citation.js`). This library processes
 * **(RefList)** the reference list at the marker `{{Reflist|2}}` or at the end of the document (see https://www.mediawiki.org/wiki/Template:Reflist ) and
 * **(Ref-Tag)** replaces all citations with an appropriate marker that handles the citation in the corresponding output format - e.g. `(OER, 2013)` (see also https://www.mediawiki.org/wiki/Extension:Cite ).
-```html
+```xml
 <ref>{{cite web|title=What is OER?|url=http://wiki.creativecommons.org/What_is_OER|work=wiki.creativecommons.org|publisher=Creative Commons|accessdate=18 April 2013}}</ref>
 ```
 
