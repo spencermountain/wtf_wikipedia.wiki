@@ -136,28 +136,30 @@ the german Wikipedia is defined by those links.
    * **Output HTML:**
 ```html
 The is text of the english Wikipedia of the article "My Article"
-My <a href="https://en.wikiversity.org/wiki/my_wiki_link" target="_blank">my wiki link</a>,
-my <a href="https://en.wikiversity.org/wiki/My_article/relative link" target="_blank">relative link</a> and
-my <a href="https://de.wikiversity.org/wiki/mein_link" target="_blank">inter-wiki link</a>  to 
+My <a href="https://en.wikiversity.org/wiki/my_wiki_link">my wiki link</a>,
+my <a href="https://en.wikiversity.org/wiki/My_article/relative link">relative link</a> and
+my <a href="https://de.wikiversity.org/wiki/mein_link">inter-wiki link</a>  to 
 the german Wikipedia is defined by those links.
 ```
-* Inter-wiki links can be encoded by `domain:language:article` (e.g. `w:de:my_article` which is short for  `wikipedia:de:my_article`) to refer to content that is available in a specific language only (e.g. the english Wikipedia only).
+* Depending on options the a-tag main be exported with `target="_blank"` to open a new window 
+* Inter-wiki links can be encoded by `domain:language:article` (e.g. `w:de:my_article` which is short for  `wikipedia:de:my_article`) to refer to content that is available in a specific language only (e.g. the english Wikipedia only). The `wikiid` used in `wtf_wikipedia` combines the `language-ID` and `domain-ID`. The `wikioid` site map is stored in `/src/data/site_map.js` and stores all combinatoric options of `language` and `domain`. 
 
-Mapping wiki domain abbreviation with a hash:
-```javscript
-var vDomainMap = {};
-vDomainMap["w"] = "wikipedia";
-vDomainMap["wikipedia"] = "wikipedia";
-vDomainMap["Wikipedia"] = "wikipedia";
-vDomainMap["v"] = "wikiversity";
-vDomainMap["wikiversity"] = "wikiversity";
-vDomainMap["Wikiversity"] = "wikiversity";
-vDomainMap["b"] = "wikibooks";
-vDomainMap["wikibooks"] = "wikibooks";
-vDomainMap["Wikibooks"] = "wikibooks";
+Mapping wiki `domain` can be separated from the `language` abbreviation with a hash:
+```javascript
+var domain_map = {};
+domain_map["w"] = "wikipedia";
+domain_map["wikipedia"] = "wikipedia";
+domain_map["Wikipedia"] = "wikipedia";
+domain_map["v"] = "wikiversity";
+domain_map["wikiversity"] = "wikiversity";
+domain_map["Wikiversity"] = "wikiversity";
+domain_map["b"] = "wikibooks";
+domain_map["wikibooks"] = "wikibooks";
+domain_map["Wikibooks"] = "wikibooks";
+...
 ```
 
-The domain map is an associative array that maps a possible domain prefix in an interwiki to an explicit part of the domain name. The explicit part of the domain name (e.g. `wikipedia` for `w`) is necessary to expand relative link to absolute links. This link expanding procedure assures that the relative links still work, when the export file displayed out the MediaWiki server context (e.g. Wikipedia or Wikiversity).  
+The domain map is an associative array that maps a possible domain prefix in an interwiki to an explicit part of the domain name. The explicit part of the domain name (e.g. `wikipedia` for the abbreviation `w`) is necessary to expand relative link to absolute links especially when a converted wiki document is used outside the Wikipedia or Wikiversity server environment. The relative links `[[Swarm Intelligence]]` or [[Water]] in Wikiverity do not work anymore. They must be expanded to https://en.wikiversity.org/wiki/Swarm_Intelligence or https://en.wikiversity.org/wiki/Water - this link conversion can be implemented by setting in `options` e.g. `options.absolute_links=true` and `wtf_wikipedia` assures that the relative links still work, when the export file displayed outside the MediaWiki server context (e.g. Wikipedia or Wikiversity) .  
 
 ### Defining test cases for the new Format
 Test cases are defined in the folder `tests/` and have the ending `.test.js` (e.g. `html.test.js` for the HTML test cases). Just by naming the file with that ending `.test.js` the test will be included in the NPM test call `npm run test`. Desired output can be generated for different format by the [PanDoc-Try web-interface](https://pandoc.org/try). Select as input format in [PanDoc-Try web-interface](https://pandoc.org/try) the format MediaWiki and select as output format the new format (e.g. `Reveal` for web-based presentation or `Open Document Format` to generate LibreOffice files based on a template file with all your style).
