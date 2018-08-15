@@ -92,25 +92,23 @@ If you want to create new additional export formats, [try PanDoc document conver
 ### Workflow for new Exports
 The following sections describe the definition of a new export format in 4-5 steps:
 
-* (1) Create directory for new method for the output format in `/src/` for all tree nodes in the Abstract Syntax Tree (AST) e.g. `/src/document/`, `/src/section/`, `/src/list/`, `/src/math/`  colled `toOdf()` for Open Document Format for Office suites.
+* (1) Create directory for new method for the output format in `/src/` for all tree nodes in the Abstract Syntax Tree (AST) e.g. `/src/document/`, `/src/section/`, `/src/list/`, `/src/math/`  called `toOdf()` for Open Document Format for Office suites.
 * (2) Look at the other export methods e.g. to LaTeX `toLatex()` or to `toHtml()` and adapt them to your new export format. 
 * (3) @spencermountain created a mapper to new format names that allows the functions to be called `html()`,  `latex()` or `markdown()`. this allows the recursive call of method by `ouptut("html")`
-* (3) require the new export format in `/src/index.js` e.g. by
+* (3) require the new export format in `/src/document/Document.js` e.g. by
 ```javascript
-const odf     = require('./output/odt');
-```
-   and extend the module exports at the very end of  the export libraries
+  odt : function(options) {
+    options = setDefaults(options, defaults);
+    return toOdt(this, options);
+  },
+  ```
+   make sure that all tree nodes of the Abstract Syntax Tree (AST) have an export method for `ODT` and extend the module exports at the very end of `Section` in `/src/section/Section.js` at line 240 ff.
 ```javascript
-module.exports = {
-   ...
-  odf: odf,
-  ...		
-  parse: (str, obj) => {
-    obj = obj || {};
-    obj = Object.assign(obj, options); //grab 'custom' persistent options
-    return parse(str, obj);
-  }
-};
+odt : function(options) {
+    options = setDefaults(options, defaults);
+    return toOdt(this, options);
+  },
+  ...
 ```
 * (4) Create or extend the test script in directory `/tests`. A test script for the format `odf` will be named `odf.test.js`. A test script for the HTML based presentation [RevealJS](https://revealjs.com/) format `reveal` will be named `reveal.test.js`. Look at other formats e.g. `html.test.js` to understand the concept of testing mechanism. Basically you create the   
   * exported a defined text with `wtf` (e.g. `wtf.latex(...)`) and store it in the `have`-variable
@@ -119,7 +117,7 @@ module.exports = {
   * `html_tidy()`, `latex_tidy()`, ... are removing comments and generate compressed equivalent code for a smarter `t.equal`-comparison. These functions are defined in `tests/tidy.js`.
 * (5) run test and build for the extended
  `wtf_wikipedia`
-* (6 optional) create a Pull request on the original `wtf_wikipedia` repository of GitHub by Spencer Kelly to share the code with the community
+* (6 optional) create a Pull request on the original `wtf_wikipedia` repository of GitHub maintained by Spencer Kelly to share the code with the community
 
 ### Handling Relative Links and Inter-Wiki Links in Wiki Source
 If a source text in Wikipedia or Wikiversity is exported, the file is in general removed out of the relative link context. The library `/src/lib/wikiconvert.js` contains a Javascript class to preprocessing the relative links.
@@ -131,12 +129,17 @@ General approach:
 * a relative link replacement should be defined like this:
    * **Input Wiki Markdown:**
 ```markdown
-My [[relative link]] and my german [[w:de:my_link|inter-wiki link] are exported.
+The is text of the english Wikipedia of the article "My Article"
+My [[my wiki link]], my [[/relative link/]] and my [[w:de:mein_link|inter-wiki link]] to 
+the german Wikipedia is defined by those links.
 ```
    * **Output HTML:**
 ```html
-My <a href="https://en.wikiversity.org/wiki/relative_link" target="_blank">relative link</a> and
-my german <a href="https://de.wikiversity.org/wiki/relative_link" target="_blank">inter-wiki link</a> are exported.
+The is text of the english Wikipedia of the article "My Article"
+My <a href="https://en.wikiversity.org/wiki/my_wiki_link" target="_blank">my wiki link</a>,
+my <a href="https://en.wikiversity.org/wiki/My_article/relative link" target="_blank">relative link</a> and
+my <a href="https://de.wikiversity.org/wiki/mein_link" target="_blank">inter-wiki link</a>  to 
+the german Wikipedia is defined by those links.
 ```
 * Inter-wiki links can be encoded by `domain:language:article` (e.g. `w:de:my_article` which is short for  `wikipedia:de:my_article`) to refer to content that is available in a specific language only (e.g. the english Wikipedia only).
 
