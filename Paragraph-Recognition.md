@@ -150,13 +150,17 @@ We have to perform 3 major steps
 * create a content element in the `ContentList` for all items of the bullet list or enumeration and populate the content list with items of list
 
 ```javascript
-  let bulletlist = new ContentList();
-  
+  //let bulletlist = new ContentList();
+  let bulletlist = createNode4AST("BulletList");
+  //Attribute: bulletlist.type = "bulletlist"
   bulletlist.push(createNode4AST("OpenBulletList"))
   bulletlist.push(createNode4AST("ItemBulletList",parseContentList("2 Teams with 11 players each,")))
   bulletlist.push(createNode4AST("ItemBulletList",parseContentList("3 referees")))
   bulletlist.push(createNode4AST("CloseBulletList"))
 ```
+The setting that `bulletlist.type = "bulletlist"` may seem that the a tree node for `OpenBulletList` and `CloseBullet` not necessary, due to the fact the type already defines the following items as bullet items.
+The tree node `OpenBulletList` can be used to store formating attributes if desired, but all attributes for the bullet list may be store in the tree node `BulletList` as attributes.
+
 ## Create a Node for the AST
 The method `createNode4AST()` creates a very simple node for the Abstract Syntax Tree (AST) by return a hash with just the `type` attribute. This AST node can populated with additional attributes that may be relevant for generation of output formats. 
 
