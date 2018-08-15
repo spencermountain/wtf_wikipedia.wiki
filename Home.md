@@ -61,7 +61,7 @@ If you want to fetch Wiki markdown with a different language (e.g. german Wikive
 * `dewikivoyage`: https://de.wikivoyage.org'
 
 ## Extended Wiki ID in site_map.js
-In previous versions of `wtf_wikipedia` the wiki identifier (`wikiid`) used for `Wikipedia` the product specification `wiki`. To be consistent with wiki product specification part in the domain name `wikipedia` the following wiki IDs are added to list of Wiki ID mapping (defined in the folder `/src/data/site_map.js`).
+In previous versions of `wtf_wikipedia` the wiki identifier (`wikiid`) used for `Wikipedia` the product specification `wiki`. To be consistent with wiki product specification part in the domain name `wikipedia` the following wiki IDs are added to list of Wiki ID mapping (defined in the file `/src/data/site_map.js` as hash).
 
 * `enwikipedia`: https://en.wikipedia.org
 * `dewikipedia`: https://de.wikipedia.org
