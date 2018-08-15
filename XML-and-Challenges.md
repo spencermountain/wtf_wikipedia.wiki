@@ -28,7 +28,8 @@ interpreted as an indentation.
 A first solution in previous version and 5.0 of `wtf_wikipedia` is to remove XML-tags by `kill_xml.js`. Mathematical expression will be removed to accomplish a robust parser.
 
 ## Tokenizer
-A `Tokenizer` replaces problematic XML objects like `ref`-tags or `math`-tags by tokens and stores the references or mathematical expression the generated JSON of `wtf_wikipedia`
+A `Tokenizer` replaces problematic XML objects like `ref`-tags or `math`-tags by tokens and stores the references or mathematical expression the generated JSON of `wtf_wikipedia`. To understand what a `Tokenizer` does in a lexical analysis see [Lexical Analysis - Tokenizer](https://en.wikipedia.org/wiki/Lexical_analysis#Tokenization)
+The following workaround is emulates a real tokenization in an Abstract Syntax Tree (AST).
 ```javascript
 doc.math_expr = [
    "  \sum_{k=1}^{n} k^2\n  + n^3  ",
@@ -72,7 +73,6 @@ const doSection = function(section, wiki, options) {
 ## Token to AST Tree Node
 The tokens for mathematical expressions `___MATH_1___` can be replaced later at the sentence level into `MathInline` tree node as an element of a `ContentList` splitting a sentence into its content elements.
 
-To understand what a `Tokenizer` does in a lexical analysis see [Lexical Analysis - Tokenizer](https://en.wikipedia.org/wiki/Lexical_analysis#Tokenization)
 
 ## Remove Newlines in Mathematical Expressions
 First step to make parsing of mathematical expression robust can also be a removal of newlines in the mathematical expressions by:
