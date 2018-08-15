@@ -85,9 +85,6 @@ The following part is a part of the Abstract Syntax Tree (AST) representing the 
            "type":"sentence",
            "value":"",
            "children":[
-              {
-                   "type":"sentence",
-                   "children":[
                         {
                            "type":"text",
                            "value":"Considering the next ... defined as ",
@@ -103,8 +100,7 @@ The following part is a part of the Abstract Syntax Tree (AST) representing the 
                            "value":".",
                            "children":[]
                         }
-                   ]
-             }
+              ]
       }
 ```
 The LaTeX code for the mathematical expression is stored in the JSON accessible with the array index and output generation will be 
