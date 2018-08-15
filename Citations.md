@@ -68,7 +68,7 @@ const doSection = function(section, wiki, options) {
   ...
 ```
 The version removes citation markers in `kill_xml()` method (see `/src/document/preProcess/kill_xml.js`). If you want play around with citation marker replacement, you must comment out especially the citation marker removal that eliminates citation in the form of
-```markdown
+```xml
 <ref name="SomeAuthor2009"></ref>  or <ref name="SomeAuthor2009"/>
 ```
 See `/src/document/preProcess/kill_xml.js` l.10:
