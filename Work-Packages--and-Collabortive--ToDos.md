@@ -25,3 +25,7 @@ This section contains workpackages, that are set on GO by the `wtf_wikipedia` ma
 
 ## Workpackages - FORK
 The forked repository are listed here if developers too if developers already the fork. An description was added why a FORK was recommended in comparision to an integration of the feature request into `wtf_wikipedia`.
+
+## Workpackage - DEPENDENT_LIB
+The forked repository are listed here if developers create new libraries that are dependent on `wtf_wikipedia`. An description was added why a DEPENDENT_LIB was recommended in comparision to an integration of the feature into `wtf_wikipedia`.
+* `wtf_wikipedia_ast` is a library dependent on `wtf_wikipedia` that is used to populate the AST nodes by calling `wtf`.
