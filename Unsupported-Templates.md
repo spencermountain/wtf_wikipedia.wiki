@@ -4,46 +4,19 @@ Please jump in by adding one [here](https://github.com/spencermountain/wtf_wikip
 
 it's usually pretty easy!
 
-(List generated October 2018)
+(List generated November 2018)
 ---
-* [flagicon](https://en.wikipedia.org/wiki/Template:flagicon)       -   313456
-* [goal](https://en.wikipedia.org/wiki/Template:goal)       -   52909
-* [fb_r](https://en.wikipedia.org/wiki/Template:fb_r)       -   45510
-* [isbn](https://en.wikipedia.org/wiki/Template:isbn)       -   40334
-* [·](https://en.wikipedia.org/wiki/Template:·)     -   25626
-* [mpc](https://en.wikipedia.org/wiki/Template:mpc)         -   24001
-* [main_article](https://en.wikipedia.org/wiki/Template:main_article)       -   22662
-* [yel](https://en.wikipedia.org/wiki/Template:yel)         -   19482
-* [commons_category](https://en.wikipedia.org/wiki/Template:commons_category)       -   16323
-* [math](https://en.wikipedia.org/wiki/Template:math)       -   15372
-* [portal](https://en.wikipedia.org/wiki/Template:portal)           -   13235
-* [flagcountry](https://en.wikipedia.org/wiki/Template:flagcountry)         -   11881
-* [rp](https://en.wikipedia.org/wiki/Template:rp)           -   11155
-* [yes](https://en.wikipedia.org/wiki/Template:yes)         -   10755
-* [italic_title](https://en.wikipedia.org/wiki/Template:italic_title)       -   10660
-* [see_also](https://en.wikipedia.org/wiki/Template:see_also)       -   9624
-* [election_box_end](https://en.wikipedia.org/wiki/Template:election_box_end)       -   9484
-* [coord_missing](https://en.wikipedia.org/wiki/Template:coord_missing)     -   9455
-* [nom](https://en.wikipedia.org/wiki/Template:nom)         -   9189
-* [fb](https://en.wikipedia.org/wiki/Template:fb)           -   8749
-* [unreferenced](https://en.wikipedia.org/wiki/Template:unreferenced)       -   8714
-* [party_shading/democratic](https://en.wikipedia.org/wiki/Template:party_shading/democratic)       -   8572
 * [s-start](https://en.wikipedia.org/wiki/Template:s-start)         -   8507
-* [n/a](https://en.wikipedia.org/wiki/Template:n/a)         -   8294
 * [s-end](https://en.wikipedia.org/wiki/Template:s-end)     -   8208
-* [clear](https://en.wikipedia.org/wiki/Template:clear)     -   7785
 * [nts](https://en.wikipedia.org/wiki/Template:nts)         -   7641
 * [lang-fa](https://en.wikipedia.org/wiki/Template:lang-fa)         -   7428
 * [col-2](https://en.wikipedia.org/wiki/Template:col-2)     -   7269
-* [no](https://en.wikipedia.org/wiki/Template:no)           -   7064
-* [won](https://en.wikipedia.org/wiki/Template:won)         -   7047
 * [official_website](https://en.wikipedia.org/wiki/Template:official_website)       -   7001
 * [refend](https://en.wikipedia.org/wiki/Template:refend)           -   6870
 * [refbegin](https://en.wikipedia.org/wiki/Template:refbegin)       -   6514
 * [col-end](https://en.wikipedia.org/wiki/Template:col-end)         -   6462
 * [multiple_issues](https://en.wikipedia.org/wiki/Template:multiple_issues)         -   6450
 * [orphan](https://en.wikipedia.org/wiki/Template:orphan)           -   5980
-* [party_shading/republican](https://en.wikipedia.org/wiki/Template:party_shading/republican)       -   5964
 * [col-begin](https://en.wikipedia.org/wiki/Template:col-begin)     -   5343
 * [flagu](https://en.wikipedia.org/wiki/Template:flagu)     -   5272
 * [0](https://en.wikipedia.org/wiki/Template:0)     -   5058
@@ -67,7 +40,6 @@ it's usually pretty easy!
 * [fbw](https://en.wikipedia.org/wiki/Template:fbw)         -   3727
 * [center](https://en.wikipedia.org/wiki/Template:center)           -   3597
 * [wikispecies](https://en.wikipedia.org/wiki/Template:wikispecies)         -   3564
-* [yes2](https://en.wikipedia.org/wiki/Template:yes2)       -   3551
 * [shipwreck_list_end](https://en.wikipedia.org/wiki/Template:shipwreck_list_end)           -   3536
 * [shipwreck_list_begin](https://en.wikipedia.org/wiki/Template:shipwreck_list_begin)       -   3536
 * [efn](https://en.wikipedia.org/wiki/Template:efn)         -   3503
