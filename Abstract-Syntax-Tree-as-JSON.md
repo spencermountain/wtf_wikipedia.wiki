@@ -5,8 +5,12 @@ Similar to programming languages the abstract syntax trees can be derived from a
 
 ## Current Implementation of an AST
 
-### Status Release 5.0
-* The root node of the Abstract Syntax Tree (AST) is `Document` object in `/src/document/index.js`
+A Wikipedia or Wikiversity article is decomposed into an AST in the following order.
+The current documentation is refering to `wtf_wikipedia` version `7.1`
+
+### Document Node `src/01-document`
+A wiki source article is parsed and the root node of the AST is of type `Document`.
+* The root node of the Abstract Syntax Tree (AST) `Document` stored in an object in `/src/01-document/index.js`
 ```javascript
 const main = function(wiki, options) {
   options = options || {};
@@ -21,6 +25,13 @@ const main = function(wiki, options) {
   };
   ...
 ```
+* The `Document` object is created in `src/01-document/document.js`.
+* A `Document` object is decomposed in sections defined in `src/02-section` as object `Section`
+* A `Section` object is decomposed in paragraphs defined in `src/03-paragraph` as object `Paragraph`
+* A `Paragraph` object is decomposed in sentences defined in `src/04-sentence` as object `Sentence`
+* A `Sentence` object could contain other subobject like `Table`s in `src/table` or subobjects like `References`,  `Citations` or mathematical expression `MathExpr` (currently not defined).
+
+
 The root node of the AST is the `r` object. It is populated with the sections, citations, ... during parsing of the wiki source document. See method `createNode4AST()` for a generic approach.
 
 ## Storage of AST
