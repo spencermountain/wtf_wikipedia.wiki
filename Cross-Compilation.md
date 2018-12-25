@@ -9,79 +9,90 @@ for furhter editing and processing of the document. The library `wtf_wikiepedia`
 ## Plain Text Export
 
 `wtf_wikipedia` also offers a plaintext method, that returns only paragraphs of nice text, and no junk:
-
+Assume you have stored the source text of the fetch call to the MediaWiki in the variable `wikisrc` 
 ```javascript
-wtf.fetch('Toronto Blue Jays', 'en', function(pWikiSource) {
-  var text = wtf.plaintext(pWikiSource);
-  // "The Toronto Blue Jays are a Canadian professional baseball team..."
+wtf.fetch('Toronto Blue Jays', 'en', function (err, doc) {
+  if (err) {
+    console.error(err);
+  }
+  console.log(doc.text());
 });
+```
+You can test these `plaintext` export features with the js-file `./bin/wtf.js` by calling:
+```shell
+$ node ./bin/wtf.js --plaintext George_Clooney
 ```
 ## Markdown Export
 
 `wtf_wikipedia` also offers a markdown method, that returns converted into MarkDown syntax. The following code downloads the [article about 3D Modelling](https://en.wikiversity.org/wiki/3D_Modelling) from the english Wikiversity:
 
 ```javascript
-wtf.fetch('3D Modelling', 'enwikiversity', function(pWikiSource) {
-  var text = wtf.markdown(pWikiSource);
-  // converts the Wikiversity article about "3D Modelling"
-  // from the english domain https://en.wikiversity.org
-  // https://en.wikiversity.org/wiki/3D_Modelling
+wtf.fetch('3D Modelling', 'enwikiversity', function (err, doc) {
+  if (err) {
+    console.error(err);
+  }
+  console.log(doc.markdown());
 });
+```
+You can test these `MarkDown` export features with the js-file `./bin/wtf.js` by calling:
+```shell
+$ node ./bin/wtf.js --markdown George_Clooney
 ```
 ## HTML Export
 
 `wtf_wikipedia` also offers a HTML method, that returns converted article into HTML syntax. The following code downloads the [article about 3D Modelling](https://en.wikiversity.org/wiki/3D_Modelling) from the english Wikiversity:
 
 ```javascript
-wtf.fetch('3D Modelling', 'enwikiversity', function(pWikiSource) {
-  var text = wtf.html(pWikiSource);
-  // converts the Wikiversity article about "3D Modelling"
-  // from the english domain https://en.wikiversity.org
-  // https://en.wikiversity.org/wiki/3D_Modelling
+wtf.fetch('3D Modelling', 'enwikiversity', , function (err, doc) {
+  if (err) {
+    console.error(err);
+  }
+  console.log(doc.html());
 });
+```
+You can test these `HTML` export features with the js-file `./bin/wtf.js` by calling:
+```shell
+$ node ./bin/wtf.js --html George_Clooney
 ```
 ## LaTeX Export
 
 `wtf_wikipedia` also offers a LaTeX method, that returns converted article into LaTeX syntax. The following code downloads the [article about 3D Modelling](https://en.wikiversity.org/wiki/3D_Modelling) from the english Wikiversity:
 
 ```javascript
-wtf.fetch('3D_Modelling', 'enwikiversity', function(pWikiSource) {
-  var text = wtf.latex(pWikiSource);
+wtf.fetch('3D_Modelling', 'enwikiversity', function (err, doc) {
+  if (err) {
+    console.error(err);
+  }
   // converts the Wikiversity article about "3D Modelling"
   // from the english domain https://en.wikiversity.org
   // https://en.wikiversity.org/wiki/3D_Modelling
-});
-```
-## Preprocessing of Wiki Markdown
-`wtf.fetch()`-Call fetches the Wiki Markdown from the MediaWiki. After downloading some preprocessing might be helpful for further improvement of the cross-compilation of the source text from the MediaWiki. The following example shows how `wtf.wikiconvert` can be used to perform some basic operations.
-```javascript
-wtf.fetch(title, 'en', function (wikimarkdown, page_identifier, lang_or_wikiid) {
-  var options = {
-    page_identifier:page_identifier,
-    lang_or_wikiid:lang_or_wikiid
-  };
-  var vDocJSON = {}; // vDocJSON stores parsed content
-  // init "wikiconvert" the Wiki Source - necessary for expanding relative URLs for images and local links
-  wtf.wikiconvert.init('en','wikipedia',vDocJSON);
-  // init the article name with the page_identifier, also necessary for handling relative links
-  wtf.wikiconvert.initArticle(page_identifier);
-  // replace local image urls (e.g. [[File:my_image.png]])
-  // by a remote image url [[File:https://en.wikipedia.org/wiki/Special:Redirect/file/my_image.png]]
-  wikimarkdown = wtf.wikiconvert.replaceImages(wikimarkdown);
-  // replace local  urls (e.g. [[Other Article]])
-  // by a remote url to the Wiki article e.g. [https://en.wikipedia.org/wiki/Other_Article Other Article]
-  wikimarkdown = wtf.wikiconvert.replaceWikiLinks(wikimarkdown);
-  // perform the post processing after wikimarkdown compilation
-  wikimarkdown = wtf.wikiconvert.post_process(wikimarkdown);
-
-  var latex = wtf.latex(wikimarkdown, options);
-  // console.log(latex);
+  console.log(doc.latex());
 });
 ```
 
-You can test these features with the js-file `./bin/latex.js` by calling:
+You can test these `LaTeX` export features with the js-file `./bin/wtf.js` by calling:
 ```shell
-$ node ./bin/latex.js George_Clooney
+$ node ./bin/wtf.js --latex George_Clooney
+```
+## JSON Export
+`wtf_wikipedia` aggregates information about Wiki article and populates a JSON object, if you want see what kind of JSON you can output the stringified JSON to console with
+
+```javascript
+wtf.fetch('Swarm_Intelligence', 'enwikiversity', function (err, doc) {
+  if (err) {
+    console.error(err);
+  }
+  console.log(JSON.stringify(doc.json(), null, 0));
+});
+```
+ 
+## Preprocessing of Wiki Markdown
+`wtf_fetch()`-Call fetches the Wiki Source from the MediaWiki. The `wtf_fetch` module is available as a separate module, if you want to access the wiki source without parsing. The hard task is parsing the source due to the fact that wiki source language contains fragments of different grammar (e.g. LaTeX syntax wrapped in `<math>...</math>` tags. After downloading some preprocessing might be helpful for further improvement of the cross-compilation of the source text from the MediaWiki. 
+* a [`Tokenizer`](https://github.com/spencermountain/wtf_wikipedia/wiki/Tokenizer) will replace some of content elements e.g. `math`-tags by a token and assign a specialized handler for these type of content elements. The token is regarded as `word` in a `sentence` and will not create conflicts with other parsing processes and incompatible syntax (e.g. within mathematical expression as LaTeX `:` is just a symbol defining a mathematical operation and outside the `<math>` as first character in the first line it represents an identation.
+
+You can test these `LaTeX` export features with the js-file `./bin/wtf.js` by calling:
+```shell
+$ node ./bin/wtf.js --latex George_Clooney
 ```
 
 ## Define new Export formats
