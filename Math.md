@@ -153,6 +153,7 @@ This is the text below the BLOCK expression.
 ## Current Status - Relevant for Processing Math Expressions
 * in version 5.0 the method `kill_xml()` in `/src/document/preProcess/kill_xml.js` removes mathematical expressions wrapped into `math`-tags.
 * `kill_xml()` is called as preprocess so any handler for mathematical expressions will have nothing to process.
-* first step of handling math expressions will be to keep the mathematical expressions in the wiki source text.
+* 7.* version parses mathematical expression prior to `kill_xml()` call and parsed mathematical expressions are stored in the JSON object `Document` generated after parsing the wiki source.The firs step of handling math expressions is performed to extract the mathematical expressions in LaTeX syntax from the wiki source text.
+* See the concept of a [Tokenizer](https://github.com/spencermountain/wtf_wikipedia/wiki/Tokenizer) how it is possible to remember the location in the source text where the mathematical expression found by the `wtf_wikipedia` parser.
 * convert a mathematical expression into a tree node in the Abstract Syntax Tree AST.
 * export a specific output format has to decide with options if the mathematical expressions should be kept in the output or removed from the output (e.g. plain text).
