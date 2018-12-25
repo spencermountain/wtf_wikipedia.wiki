@@ -101,16 +101,31 @@ This section explains how developers can extend the capabilities of `wtf_wikiped
 If you want to create new additional export formats, [try PanDoc document conversion](https://pandoc.org/try) to get an idea what formats can be useful and are used currently in PanDoc (see https://pandoc.org). Select as [input format  `MediaWiki` in the PanDoc Webinterface](https://pandoc.org/try) and copy a MediaWiki source text into the left input textarea. Select an output format and press convert.
 
 ### Workflow for new Exports
+We explain how to extend `wtf_wikipedia` with a new export format (e.g. [LibreOffice Writer](https://www.libreoffice.org/discover/writer/)). `wtf_wikipedia` is able to export to 
+* `PlainText`,
+* `HTML`,
+* `MarkDown` and
+* `LaTeX`.
 The following sections describe the definition of a new export format in 4-5 steps:
 
-* (1) Create directory for new method for the output format in `/src/` for all tree nodes in the Abstract Syntax Tree (AST) e.g. `/src/document/`, `/src/section/`, `/src/list/`, `/src/math/`  called `toOdf()` for Open Document Format for Office suites.
-* (2) Look at the other export methods e.g. to LaTeX `toLatex()` or to `toHtml()` and adapt them to your new export format. 
-* (3) @spencermountain created a mapper to new format names that allows the functions to be called `html()`,  `latex()` or `markdown()`. this allows the recursive call of method by `ouptut("html")`
-* (3) require the new export format in `/src/document/Document.js` e.g. by
+* (1) Create a GitHub or GitLab repository with name that indicates the purpose of the package (e.g. `wtf_wikipedia_odt` because `odt` is the file extension of LibreOffice writer. From LibreOffice you can export to MicroSoft-Office (but not vice-versa). Create a source directory for new method for the output format in `/src/` for all tree nodes in the Abstract Syntax Tree (AST). All 
+   * `/src/01-document/`, 
+   * `/src/02-section/`,  
+   * `/src/03-paragraph/`  
+   * `/src/image/`,  
+   * `/src/reference/`,  
+   * `/src/table/`,  
+   * `/src/list/`,  
+   * `/src/infobox/`, 
+   * `/src/math/`,   (not implemented in Version 7.2.2 yet) 
+* (2) All the AST nodes need a new export method (e.g. `toOdt()`). for the all the tree nodes in the Abstract Syntax Trees mentioned in (1). Look at the other export methods in the repository of `wtf_wikipedia/src` how these are defined e.g. for LaTeX by `toLatex()` or for HTML by `toHtml()` and adapt them to your new export format. 
+* (3) @spencermountain created a mapper to new format names that allows the functions to be called `html()`,  `latex()` or `markdown()`. This allows the recursive call of method for all tree node according to the new output format (e.g. `odt()`)
+* (4) Now we need to assign the new export format to the `Document` object and all other AST nodes so that the extended format will be available at the root node first see how it is done in `wtf_wikipedia/src/document/Document.js` e.g. by
 ```javascript
-  odt : function(options) {
-    options = setDefaults(options, defaults);
-    return toOdt(this, options);
+  const wtf = require('wtf_wikipedia');
+  wtf.Document.odt = function (options) {
+    // ...
+    return odt_zip_file;
   },
   ```
    make sure that all tree nodes of the Abstract Syntax Tree (AST) have an export method for `ODT` and extend the module exports at the very end of `Section` in `/src/section/Section.js` at line 240 ff.
