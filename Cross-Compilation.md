@@ -4,7 +4,7 @@ The Cross Compilation of Wiki Source converts the downloaded wiki markdown strin
 * Markdown,
 * LaTeX,
 * ...
-for furhter editing and processing of the document. The library `wtf_wikiepedia` offers cross compilation into the  formats `JSON`, `HTML`, `MarkDown` and `LaTeX`.
+for furhter editing and processing of the document. The library `wtf_wikipedia` offers cross compilation into the  formats `JSON`, `HTML`, `MarkDown` and `LaTeX`.
 
 ## Plain Text Export
 
@@ -82,12 +82,12 @@ wtf.fetch('Swarm_Intelligence', 'enwikiversity', function (err, doc) {
   if (err) {
     console.error(err);
   }
-  console.log(JSON.stringify(doc.json(), null, 0));
+  console.log(JSON.stringify(doc.json(), null, 4));
 });
 ```
  
 ## Preprocessing of Wiki Markdown
-`wtf_fetch()`-Call fetches the Wiki Source from the MediaWiki. The `wtf_fetch` module is available as a separate module, if you want to access the wiki source without parsing. The hard task is parsing the source due to the fact that wiki source language contains fragments of different grammar (e.g. LaTeX syntax wrapped in `<math>...</math>` tags. After downloading some preprocessing might be helpful for further improvement of the cross-compilation of the source text from the MediaWiki. 
+[`wtf_fetch()`-Call fetches](https://github.com/spencermountain/wtf_wikipedia/wiki/wtf_fetch-Micro-Library) the Wiki Source from the MediaWiki. The `wtf_fetch` module is available as a separate module, if you want to access the wiki source without parsing. The hard task is parsing the source due to the fact that wiki source language contains fragments of different grammar (e.g. LaTeX syntax wrapped in `<math>...</math>` tags. After downloading some preprocessing might be helpful for further improvement of the cross-compilation of the source text from the MediaWiki. 
 * a [`Tokenizer`](https://github.com/spencermountain/wtf_wikipedia/wiki/Tokenizer) will replace some of content elements e.g. `math`-tags by a token and assign a specialized handler for these type of content elements. The token is regarded as `word` in a `sentence` and will not create conflicts with other parsing processes and incompatible syntax (e.g. within mathematical expression as LaTeX `:` is just a symbol defining a mathematical operation and outside the `<math>` as first character in the first line it represents an identation.
 
 You can test these `LaTeX` export features with the js-file `./bin/wtf.js` by calling:
