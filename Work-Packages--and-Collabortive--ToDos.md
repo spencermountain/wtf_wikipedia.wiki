@@ -21,10 +21,11 @@ This section contains proposed workpackages from other developers that are discu
 
 ## Workpackages - GO
 This section contains workpackages, that are set on GO by the `wtf_wikipedia` maintainer and for which developers can assigned themselvers as a ToDo. Please add a propective time span you need as developer, so that other developers can see when to expect a solution or whom to contact when someone else wants to contribute to that workpackage as well:
-
+* a demo package will be created that shows how `wtf_wikipedia` can be expanded to export other support formats (e.g. [RevealJS for Wiki2Reveal](https://en.wikiversity.org/wiki/PanDocElectron/Wiki2Reveal) as demo) the demo package will show how to add the `toReveal()` to the tree nodes in AST (Abstract Syntax Tree).
 
 ## Workpackages - FORK
 The forked repository are listed here if developers too if developers already the fork. An description was added why a FORK was recommended in comparision to an integration of the feature request into `wtf_wikipedia`.
+
 
 ## Workpackage - DEPENDENT_LIB
 The forked repository are listed here if developers create new libraries that are dependent on `wtf_wikipedia`. An description was added why a DEPENDENT_LIB was recommended in comparision to an integration of the feature into `wtf_wikipedia`.
