@@ -142,8 +142,8 @@ don't let that bother you.
 ---
 
 <h4>Good work! 🏆</h4>
-After a few times, this workflow just fades into the background, I promise.
+After a few times, this stuff gets easier, I promise.
 
-I know it's workload, but it recently used to be <i>so much harder</i>.
+It used to be <i>so much harder</i>.
 
-<b>git</b>, <b>github</b>, <b>homebrew</b>, and <b>nodejs</b> have really lowered the barrier-to-entry to improving software projects, over the past 10 years.
+<b>git</b>, <b>github</b>, <b>homebrew</b>, and <b>nodejs</b> have really lowered the barrier-to-entry to software projects. A lot of tools, and help are available
