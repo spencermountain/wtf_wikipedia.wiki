@@ -90,21 +90,21 @@ add edits to your repo with a <b>commit</b> (not as scary as it sounds!)
       <img src="https://user-images.githubusercontent.com/399657/53597959-7ada9780-3b71-11e9-8c19-0015ecf10f98.png"/>
     </td>
     <td>
-    <p><b>git add</b> any new or modified files</p>
-    <p><b>git commit</b> and add a small message</p>
-    <p><b>git push<b> to upload it to github</p>
+    <p><b>git add</b> any changed files</p>
+    <p><b>git commit</b>  - add a small message</p>
+    <p><b>git push</b> - upload it to github</p>
     </td>
   </tr>
 </table>
-<p> - try not to add things you didn't mean to here. - 
-  <div>It's a pain to un-commit things</div>
-</p>
+<h4 align="center"> - try not to add things you didn't mean to here. - </h4>
+<div align="center">(It's a pain to un-commit things)</div>
 
-<p>ensure the tests are still passing, after your changes</p>
+<p></p>
+<p>also, good to ensure the tests are still passing, after you've made your changes</p>
 <ul><b>Bonus points</b> for adding more tests, for the new stuff you're adding!</ul>
 
 <h3> 7) Make a pull request:</h3>
-kindly offer to put your changes back into the main codebase
+kindly offer to put your changes back into the main codebase:
 <table>
   <tr>
     <td>
@@ -112,16 +112,20 @@ kindly offer to put your changes back into the main codebase
     </td>
     <td>
       <p>github does a pretty-good job at this.</p>
-      <p>say hello, and explain your changes a little bit.</p>
-      <p>sometimes there are concerns, or discussions to have.</p>
-      <p>some maintainers ignore good Pull Requests, which is rude. It sometimes happens.</p>
+      <p>say hello! explain your changes a little bit.</p>
     </td>
   </tr>
 </table>
-<p>sometimes projects have automatic tests or machine-analysis that runs during a pull request.</p>
+
+<ul>
+ <p>sometimes there are concerns, or discussions to have.</p>
+ <p>sometimes maintainers have automatic tests that run during a pull request.</p>
+ <p>some maintainers ignore good Pull Requests, which is rude. (It sometimes happens!)</p>
+ <p>maintainers have a hard job.</p>
+</ul>
 don't let that bother you.
 
-<p>if the maintainer asks for a change, you can just do another commit+push, and it appears automatically.</p>
+<p align="center">if the maintainer asks for a change, you can just do another commit+push, and it appears automatically.</p>
 
 <p>If the Pull Request is merged, it may take some time before your change enters a release. That's up to the maintainers, how to manage that process.</p>
 
