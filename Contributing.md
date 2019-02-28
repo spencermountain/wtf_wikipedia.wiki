@@ -1,4 +1,4 @@
-My background is wikipedia, I really support flexible collaboration between strangers.
+My background's wikipedia, I really support flexible collaboration between strangers.
 
 I aim to be the **most-welcoming, and least-pedantic** maintainer I can be. 
 Software is daunting enough.
@@ -117,16 +117,23 @@ kindly offer to put your changes back into the main codebase:
   </tr>
 </table>
 
+If it's a big change, or you're going to be adding new features, you may want to <i>open an issue</i> to chat about it first.
+
 <ul>
- <p>sometimes there are concerns, or discussions to have.</p>
- <p>sometimes maintainers have automatic tests that run during a pull request.</p>
- <p>some maintainers ignore good Pull Requests, which is rude. (It sometimes happens!)</p>
- <p>maintainers have a hard job.</p>
+ <li>sometimes there are concerns, or discussions to have.</li>
+ <li>sometimes maintainers have automatic tests that run during a pull request.</li>
+ <li>some maintainers ignore good Pull Requests, which is rude. (It sometimes happens!)</li>
+ <li>maintainers have a hard job.</li>
 </ul>
 don't let that bother you.
 
-<p align="center">if the maintainer asks for a change, you can just do another commit+push, and it appears automatically.</p>
+to change your PR, you can simply do another <b>commit+push</b>, it appears automatically.
 
-<p>If the Pull Request is merged, it may take some time before your change enters a release. That's up to the maintainers, how to manage that process.</p>
+Try to keep your Pull Request small, so it's easy to review.
+
+it may take some time before your change enters a release. 
+
+That's up to the maintainers, how to manage that process.
 
 Good work! 🏆
+After a few times, this workflow just fades into the background, I promise.
