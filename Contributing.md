@@ -127,6 +127,8 @@ If it's a big change, or you're going to be adding new features, you may want to
 </ul>
 don't let that bother you.
 
+---
+
 to change your PR, you can simply do another <b>commit+push</b>, it appears automatically.
 
 Try to keep your Pull Request small, so it's easy to review.
@@ -135,5 +137,7 @@ it may take some time before your change enters a release.
 
 That's up to the maintainers, how to manage that process.
 
-Good work! 🏆
+<h4>Good work! 🏆</h4>
 After a few times, this workflow just fades into the background, I promise.
+
+I know it's weird, but it used to be <i>much harder</i>.
