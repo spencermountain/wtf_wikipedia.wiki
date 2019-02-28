@@ -118,4 +118,8 @@ kindly offer to put your changes back into the main codebase
 <p>sometimes projects have automatic tests or machine-analysis that runs during a pull request.</p>
 don't let that bother you.
 
-<p></p>
+<p>if the maintainer asks for a change, you can just do another commit+push, and it appears automatically.</p>
+
+<p>If the Pull Request is merged, it may take some time before your change enters a release. That's up to the maintainers, how to manage that process.</p>
+
+Good work! 🏆
