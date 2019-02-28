@@ -23,6 +23,7 @@ Github calls this <b>a clone</b>, I'm not sure why.
 <table>
   <tr>
     <td>
+      <i>get the link from this button:</i>
       <img src="https://user-images.githubusercontent.com/399657/53583091-d182aa00-3b4e-11e9-87fb-09a65f6cec41.png"/>
     </td>
     <td>
@@ -41,9 +42,9 @@ ideally this is very simple.
       <img src="https://user-images.githubusercontent.com/399657/53584577-ea408f00-3b51-11e9-8d94-97628d1e064c.png"/>
     </td>
     <td>
-      <div>this will say a bunch of stuff and download the random things your computer needs to run</div>
-      <div>(you'll need npm installed - but that's <a href="https://www.npmjs.com/get-npm">easy</a>)</div>
-      <div>this actually works pretty-well usually, in nodejs projects.</div>
+      <p>this will say a bunch of stuff and download the random things your computer needs to run</p>
+      <p>(you'll need npm installed - but that's <a href="https://www.npmjs.com/get-npm">easy</a>)</p>
+      <p>this actually works pretty well usually</p>
     </td>
   </tr>
 </table>
@@ -58,6 +59,22 @@ you don't have to do this, but sometimes it's nice to see the green dots:
     </td>
     <td>
       <div>😎</div>
+    </td>
+  </tr>
+</table>
+
+<h3> 5) Goof-around:</h3>
+<p>you can change things, and run it again. </p>
+<p>try <code>npm run start</code> or <code>npm run watch</code>.</p>
+People tuck these commands inside of the <code>./package.json</code> file.
+<table>
+  <tr>
+    <td>
+      <img src="https://user-images.githubusercontent.com/399657/53587944-afdaf000-3b59-11e9-827e-2d882f7522e8.png"/>
+    </td>
+    <td>
+      <p><code>git status</code> shows you the changes you've made, from the official version.</p>
+      <p><code>git diff</code> shows it in more detail</p>
     </td>
   </tr>
 </table>
