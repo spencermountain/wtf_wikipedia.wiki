@@ -1,8 +1,9 @@
 My background is wikipedia, I really support flexible collaboration between strangers.
 
-I aim to be the **most-welcoming, and least-pedantic** maintainer I can be. Software is daunting enough.
+I aim to be the **most-welcoming, and least-pedantic** maintainer I can be. 
+Software is daunting enough.
 
-Contributing to a project on github should be a `light, easy, non-scary` thing to do.
+Contributing on github should be a `light, easy, non-scary` thing to do.
 
 <h3> 1) Got an idea? - Click the fork button:</h3>
 <table>
@@ -23,7 +24,7 @@ Github calls this <b>a clone</b>, I'm not sure why.
 <table>
   <tr>
     <td>
-      <i>get the link from this button:</i>
+      <i>get your link from this button:</i>
       <img src="https://user-images.githubusercontent.com/399657/53583091-d182aa00-3b4e-11e9-87fb-09a65f6cec41.png"/>
     </td>
     <td>
@@ -42,9 +43,9 @@ ideally this is very simple.
       <img src="https://user-images.githubusercontent.com/399657/53584577-ea408f00-3b51-11e9-8d94-97628d1e064c.png"/>
     </td>
     <td>
-      <p>this will say a bunch of stuff and download the random things your computer needs to run</p>
-      <p>(you'll need <b>npm</b> installed - but that's <a href="https://www.npmjs.com/get-npm">easy</a>)</p>
-      <p>this actually works pretty well usually</p>
+      <p>this will download the random things your computer needs to run</p>
+      <p>(you'll need <b>npm</b> installed - but that's <a href="https://www.npmjs.com/get-npm">pretty easy</a>)</p>
+      <p>this actually works pretty well usually.</p>
     </td>
   </tr>
 </table>
@@ -64,9 +65,10 @@ you don't have to do this, but sometimes it's nice to see the green dots:
 </table>
 
 <h3> 5) Goof-around:</h3>
-<p>you can change things, and run it again. </p>
+<div>you can change things, and run it again. </div>
+<ul>
 <p>try <code>npm run start</code> or <code>npm run watch</code>.</p>
-<ul>(People tuck these commands inside of the <code>./package.json</code> file.)</ul>
+(People tuck these commands inside of the <kbd>./package.json</kbd> file.)</ul>
 <table>
   <tr>
     <td>
@@ -80,22 +82,22 @@ you don't have to do this, but sometimes it's nice to see the green dots:
 </table>
 
 <h3> 6) Commit your changes:</h3>
-put your changes into your codebase, with a <b>commit</b>. (not as scary as it sounds)
+put your changes into your codebase, with a <b>commit</b> (not as scary as it sounds!)
 <table>
   <tr>
     <td>
       <img src="https://user-images.githubusercontent.com/399657/53588412-e9602b00-3b5a-11e9-9019-a5e389c3eab4.png"/>
     </td>
     <td>
-      <p><b>git add</b> any new or modified files</p>
-      
-      <p><b>git commit</b> and add a small message</p>
-
-      <p><b>git push<b> to upload it to github</p>
+    <p><b>git add</b> any new or modified files</p>
+    <p><b>git commit</b> and add a small message</p>
+    <p><b>git push<b> to upload it to github</p>
     </td>
   </tr>
 </table>
-<p>try not to add things you didn't mean to here. It's a pain to un-commit things.</p>
+<p> - try not to add things you didn't mean to here. - 
+  <div>It's a pain to un-commit things</div>
+</p>
 
 <p>ensure the tests are still passing, after your changes</p>
 <ul><b>Bonus points</b> for adding more tests, for the new stuff you're adding!</ul>
