@@ -43,7 +43,7 @@ ideally this is very simple.
     </td>
     <td>
       <p>this will say a bunch of stuff and download the random things your computer needs to run</p>
-      <p>(you'll need npm installed - but that's <a href="https://www.npmjs.com/get-npm">easy</a>)</p>
+      <p>(you'll need <b>npm</b> installed - but that's <a href="https://www.npmjs.com/get-npm">easy</a>)</p>
       <p>this actually works pretty well usually</p>
     </td>
   </tr>
@@ -66,7 +66,7 @@ you don't have to do this, but sometimes it's nice to see the green dots:
 <h3> 5) Goof-around:</h3>
 <p>you can change things, and run it again. </p>
 <p>try <code>npm run start</code> or <code>npm run watch</code>.</p>
-People tuck these commands inside of the <code>./package.json</code> file.
+<ul>(People tuck these commands inside of the <code>./package.json</code> file.)</ul>
 <table>
   <tr>
     <td>
@@ -74,7 +74,48 @@ People tuck these commands inside of the <code>./package.json</code> file.
     </td>
     <td>
       <p><code>git status</code> shows you the changes you've made, from the official version.</p>
-      <p><code>git diff</code> shows it in more detail</p>
+      <p><code>git diff</code> shows this in more detail</p>
     </td>
   </tr>
 </table>
+
+<h3> 6) Commit your changes:</h3>
+put your changes into your codebase, with a <b>commit</b>. (not as scary as it sounds)
+<table>
+  <tr>
+    <td>
+      <img src="https://user-images.githubusercontent.com/399657/53588412-e9602b00-3b5a-11e9-9019-a5e389c3eab4.png"/>
+    </td>
+    <td>
+      <p><b>git add</b> any new or modified files</p>
+      
+      <p><b>git commit</b> and add a small message</p>
+
+      <p><b>git push<b> to upload it to github</p>
+    </td>
+  </tr>
+</table>
+<p>try not to add things you didn't mean to here. It's a pain to un-commit things.</p>
+
+<p>ensure the tests are still passing, after your changes</p>
+<ul><b>Bonus points</b> for adding more tests, for the new stuff you're adding!</ul>
+
+<h3> 7) Make a pull request:</h3>
+kindly offer to put your changes back into the main codebase
+<table>
+  <tr>
+    <td>
+      <img src="https://user-images.githubusercontent.com/399657/53588778-c2562900-3b5b-11e9-849c-db2e861e1d7e.png"/>
+    </td>
+    <td>
+      <p>github does a pretty-good job at this.</p>
+      <p>say hello, and explain your changes a little bit.</p>
+      <p>sometimes there are concerns, or discussions to have.</p>
+      <p>some maintainers ignore good Pull Requests, which is rude. It sometimes happens.</p>
+    </td>
+  </tr>
+</table>
+<p>sometimes projects have automatic tests or machine-analysis that runs during a pull request.</p>
+don't let that bother you.
+
+<p></p>
