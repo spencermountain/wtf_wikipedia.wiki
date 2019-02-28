@@ -127,6 +127,7 @@ don't let that bother you.
 
 ---
 <h3> Helpful advice </h3>
+
 * best to ensure the tests are still passing, after you've made your changes
 
 * <b>Bonus points</b> for adding more tests, for the new stuff you're adding.
@@ -135,10 +136,10 @@ don't let that bother you.
 
 * Try to keep your Pull Request small, so it's easy to review.
 
----
-it may take some time before your change enters a release. 
+* no-need to commit new builds, or increment version numbers. Let the maintainers do that.
 
-That's up to the maintainers, how to manage that process.
+* it may take some time before your change enters a new release
+---
 
 <h4>Good work! 🏆</h4>
 After a few times, this workflow just fades into the background, I promise.
