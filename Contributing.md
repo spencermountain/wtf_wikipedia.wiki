@@ -1,6 +1,7 @@
 My background's wikipedia, I really support flexible collaboration between strangers.
 
 I aim to be the **most-welcoming, and least-pedantic** maintainer I can be. 
+
 Software is daunting enough.
 
 Contributing on github should be a `light, easy, non-scary` thing to do.
@@ -134,11 +135,11 @@ don't let that bother you.
 
 * to change your PR, you can simply do another <b>commit+push</b>, it appears automatically.
 
-* Try to keep your Pull Request small, so it's easy to review.
+* try to keep your Pull Request small, so it's easy to review.
 
-* no-need to commit new builds, or increment version numbers. Let the maintainers do that.
+* no-need to commit new builds, or increment version numbers. Let maintainers do that.
 
-* it may take some time before your change enters a new release
+* it may take some time before your change enters a new release. Don't sweat.
 ---
 
 <h4>Good work! 🏆</h4>
@@ -146,4 +147,4 @@ After a few times, this stuff gets easier, I promise.
 
 It used to be <i>so much harder</i>.
 
-<b>git</b>, <b>github</b>, <b>homebrew</b>, and <b>nodejs</b> have really lowered the barrier-to-entry to software projects. A lot of tools, and help are available
+<b>git</b>, <b>github</b>, <b>homebrew</b>, and <b>nodejs</b> have really lowered the barrier to software projects. A lot of tools, and help are available
