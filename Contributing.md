@@ -100,8 +100,6 @@ add edits to your repo with a <b>commit</b> (not as scary as it sounds!)
 <div align="center">(It's a pain to un-commit things)</div>
 
 <p></p>
-<p>also, good to ensure the tests are still passing, after you've made your changes</p>
-<ul><b>Bonus points</b> for adding more tests, for the new stuff you're adding!</ul>
 
 <h3> 7) Make a pull request:</h3>
 kindly offer to put your changes back into the main codebase:
@@ -128,11 +126,16 @@ If it's a big change, or you're going to be adding new features, you may want to
 don't let that bother you.
 
 ---
+<h3> Helpful advice </h3>
+* best to ensure the tests are still passing, after you've made your changes
 
-to change your PR, you can simply do another <b>commit+push</b>, it appears automatically.
+* <b>Bonus points</b> for adding more tests, for the new stuff you're adding.
 
-Try to keep your Pull Request small, so it's easy to review.
+* to change your PR, you can simply do another <b>commit+push</b>, it appears automatically.
 
+* Try to keep your Pull Request small, so it's easy to review.
+
+---
 it may take some time before your change enters a release. 
 
 That's up to the maintainers, how to manage that process.
@@ -140,4 +143,6 @@ That's up to the maintainers, how to manage that process.
 <h4>Good work! 🏆</h4>
 After a few times, this workflow just fades into the background, I promise.
 
-I know it's weird, but it used to be <i>much harder</i>.
+I know it's workload, but it recently used to be <i>so much harder</i>.
+
+<b>git</b>, <b>github</b>, <b>homebrew</b>, and <b>nodejs</b> have really lowered the barrier-to-entry to improving software projects, over the past 10 years.
