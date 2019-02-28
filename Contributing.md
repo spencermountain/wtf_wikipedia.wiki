@@ -67,26 +67,27 @@ you don't have to do this, but sometimes it's nice to see the green dots:
 <h3> 5) Goof-around:</h3>
 <div>you can change things, and run it again. </div>
 <ul>
-<p>try <code>npm run start</code> or <code>npm run watch</code>.</p>
-(People tuck these commands inside of the <kbd>./package.json</kbd> file.)</ul>
+<div>try <code>npm run start</code> or <code>npm run watch</code>.</div>
+<i>(People tuck these commands inside of the <kbd>./package.json</kbd> file.)</i>
+</ul>
 <table>
   <tr>
     <td>
       <img src="https://user-images.githubusercontent.com/399657/53587944-afdaf000-3b59-11e9-827e-2d882f7522e8.png"/>
     </td>
     <td>
-      <p><code>git status</code> shows you the changes you've made, from the official version.</p>
-      <p><code>git diff</code> shows this in more detail</p>
+      <p><code>git status</code> shows the changes you've made</p>
+      <p><code>git diff</code> shows it in more detail</p>
     </td>
   </tr>
 </table>
 
 <h3> 6) Commit your changes:</h3>
-put your changes into your codebase, with a <b>commit</b> (not as scary as it sounds!)
+add edits to your repo with a <b>commit</b> (not as scary as it sounds!)
 <table>
   <tr>
     <td>
-      <img src="https://user-images.githubusercontent.com/399657/53588412-e9602b00-3b5a-11e9-9019-a5e389c3eab4.png"/>
+      <img src="https://user-images.githubusercontent.com/399657/53597959-7ada9780-3b71-11e9-8c19-0015ecf10f98.png"/>
     </td>
     <td>
     <p><b>git add</b> any new or modified files</p>
