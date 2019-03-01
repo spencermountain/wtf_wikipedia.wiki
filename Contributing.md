@@ -142,6 +142,35 @@ don't let that bother you.
 * it may take some time before your change enters a new release. Don't sweat.
 ---
 
+<h3>🕐 Staying up-to-date:</h3>
+<p>your fork will become stale, when the main codebase changes</p>
+<ul>
+  <div>you may see this:</div>
+  <img width="228" alt="image" src="https://user-images.githubusercontent.com/399657/53647381-6a76fb00-3c0b-11e9-886d-bfa0ce2070bf.png">
+</ul>
+
+<p>you have to do this yourself. It's not totally straightforward.<br/>
+Everyone forgets to do this.</p>
+
+you can do this through the <a href="https://github.com/KirstieJane/STEMMRoleModels/wiki/Syncing-your-fork-to-the-original-repository-via-the-browser">compare</a> button on github, though personally I've found this a bit confusing.
+
+<p>I prefer to do <a href="https://gist.github.com/CristinaSolana/1885435">this stuff</a>, from Cristina Solana:</p>
+
+```bash
+git remote add upstream git://github.com/REPO_ORG/REPO_NAME.git
+git fetch upstream
+git pull upstream master
+git push
+```
+then you'll see this:
+<ul>
+  <img width="337" alt="image" src="https://user-images.githubusercontent.com/399657/53648478-01dd4d80-3c0e-11e9-9d40-8e424001e35a.png">
+</ul>
+
+I put <a href="https://gist.github.com/spencermountain/5c3852a695cba86d8a6aabf55aff8b82">this as a bash-alias</a>, so I don't have to think about it anymore.
+
+This ensures your next PR won't have any gross merge conflicts.
+
 <h4>Good work! 🏆</h4>
 After a few times, this stuff gets easier, I promise.
 
