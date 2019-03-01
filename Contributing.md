@@ -137,6 +137,8 @@ don't let that bother you.
 
 * try to keep your Pull Request small, so it's easy to review.
 
+* sometimes your editor will automatically format things, which can mess-up a clean PR.
+
 * no-need to commit new builds, or increment version numbers. Let maintainers do that.
 
 * it may take some time before your change enters a new release. Don't sweat.
