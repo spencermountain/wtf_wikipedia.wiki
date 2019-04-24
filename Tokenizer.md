@@ -1,3 +1,5 @@
+The tokenizer may be implemented as a micro library `wtf_tokenizer` with the `Wiki Transformation Framework` (WTF).
+
 ## Tokenizer for Syntax Domains
 The tokenizer converts a XML sections like REF-tag and mathematical expression wrapped in MATH-Tag into attribtues of the generated JSON,
 ```
