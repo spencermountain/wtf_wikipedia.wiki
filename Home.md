@@ -12,16 +12,25 @@ If you just want the source text of an MediaWiki article, call the API in the br
 var wtf = require('wtf_wikipedia');
 
 //call the API and process the  markup 'pWikiSource' in the callback function of the API
-wtf.fetch('Toronto', 'en', function(pWikiSource) {
-  // do something with wiki markup return by the callback function in the parameter pWikiSource (String)
+wtf.fetch('Toronto', 'en', function(err, doc) {
+  // do something with parsed document in doc returned by the callback function 
+  console.log("JSON: doc="+JSON.stringify(doc,null,2))
 });
 
-wtf.fetch('Water', 'enwikiversity', function(pWikiSource) {
-  // do something with wiki markup return by the callback function in the parameter pWikiSource (String)
-  // Source represents the content of https://en.wikiversity.org/wiki/Water
-  console.log(pWikiSource)
-});
+('On a Friday', 'en', function(err, doc) {
+    var val = doc.infobox(0).get('current_members');
+    val.links().map(link => link.page);
+    //['Thom Yorke', 'Jonny Greenwood', 'Colin Greenwood'...]
+  });
 
+wtf.fetch('Water', 'enwikiversity', function(pError, pDoc) {
+  // do something with parsed document in doc returned by the callback function
+  if (pError) {
+    console.error("ERROR: "+pError)
+  } else {
+    console.log("JSON: doc="+JSON.stringify(pDoc,null,2))
+  }
+});
 ```
 **Remark:** To distinguish local variables from parameters of functions a preceeding `p` can used to indicate that (e.g. `pWikiSource`). This denomination of parameters variables is just a support for reading the code without any impact on the Javascript interpretation of code.
 
