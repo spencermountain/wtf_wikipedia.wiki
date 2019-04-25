@@ -20,7 +20,8 @@ wtf.fetch('Toronto', 'en', function(err, doc) {
 You can fetch article e.g. from Wikiversity from the url: https:// en.wikiversity.org/wiki/Water with
 ```javascript
 wtf.fetch('Water', 'enwikiversity', function(pError, pDoc) {
-  // do something with parsed document in doc returned by the callback function
+  // do something with parsed document in doc 
+  // returned by the callback function
   if (pError) {
     console.error("ERROR: "+pError)
   } else {
