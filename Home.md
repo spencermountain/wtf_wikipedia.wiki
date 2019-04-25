@@ -16,13 +16,9 @@ wtf.fetch('Toronto', 'en', function(err, doc) {
   // do something with parsed document in doc returned by the callback function 
   console.log("JSON: doc="+JSON.stringify(doc,null,2))
 });
-
-('On a Friday', 'en', function(err, doc) {
-    var val = doc.infobox(0).get('current_members');
-    val.links().map(link => link.page);
-    //['Thom Yorke', 'Jonny Greenwood', 'Colin Greenwood'...]
-  });
-
+```
+You can fetch article e.g. from Wikiversity from the url: https:// en.wikiversity.org/wiki/Water with
+```javascript
 wtf.fetch('Water', 'enwikiversity', function(pError, pDoc) {
   // do something with parsed document in doc returned by the callback function
   if (pError) {
