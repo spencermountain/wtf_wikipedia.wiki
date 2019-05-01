@@ -87,4 +87,4 @@ wtf.fetch('Abaddon', 'dota2', options).then(function(doc) {
 })
 ```
 
-Added to Wiki according to discussion in issues
+Added to Wiki according to [discussion in issues](https://github.com/spencermountain/wtf_wikipedia/issues/271).
