@@ -17,7 +17,7 @@ wtf.fetch('Toronto', 'en', function(err, doc) {
   console.log("JSON: doc="+JSON.stringify(doc,null,2))
 });
 ```
-You can fetch article e.g. from Wikiversity from the url: https:// en.wikiversity.org/wiki/Water with
+You can fetch article e.g. from Wikiversity from the url: [https:// en.wikiversity.org/wiki/Water](https:// en.wikiversity.org/wiki/Water) with
 ```javascript
 wtf.fetch('Water', 'enwikiversity', function(pError, pDoc) {
   // do something with parsed document in doc 
@@ -74,3 +74,5 @@ In previous versions of `wtf_wikipedia` the wiki identifier (`wikiid`) used for 
 
 The additional entries for a consistent WikiID mapping are added with a [regular expression](https://gist.github.com/niebert/8bc998abde0f8d733e98794a6938c714) (Perl-like)
 
+## Fetch with an Wiki URL
+If you can set up you own Media Wiki or want to fetch from an other Media Wiki which was not hosted by the Wiki Foundation, then you have to pass the wikiURL as options to `wtf.fetch`
