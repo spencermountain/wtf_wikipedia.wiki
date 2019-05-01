@@ -130,3 +130,7 @@ A node-specific constructor could use `switch` command for adding type specific 
 The main branching element for parsing the children is the `ContentList`. It decomposes the part of the wiki source in a sequence content elements (branches of the tree node). The elements in the content list can processed further and decomposed into sub trees by parsing the decomposed wiki text fragments. `ContentList` performes two abstract tasks:
 * **block level:** decomposition into `Paragraph`, `Table`, `EnumList`, `BulletList`, `MathBlock`, ...
 * **sentence level:** decomposition into sentence fragments `Bold`, `Italics`, `Underline`, `MathInline`, `ImageInline` (like icons), ...
+
+## Javascript Parser
+* MediaWiki Parser `Parsoid` (see https://www.mediawiki.org/wiki/Parsoid)
+* Use a generic parser generator for specific expressions e.g. with [PEGJS](https://pegjs.org/) 
