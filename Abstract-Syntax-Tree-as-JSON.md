@@ -132,5 +132,5 @@ The main branching element for parsing the children is the `ContentList`. It dec
 * **sentence level:** decomposition into sentence fragments `Bold`, `Italics`, `Underline`, `MathInline`, `ImageInline` (like icons), ...
 
 ## Javascript Parser
-* MediaWiki Parser `Parsoid` (see https://www.mediawiki.org/wiki/Parsoid)
-* Use a generic parser generator for specific expressions e.g. with [PEGJS](https://pegjs.org/) 
+* MediaWiki Parser `Parsoid` (see https://www.mediawiki.org/wiki/Parsoid) parses Wiki-Markdown to HTML and HTML to Wiki-Markdown. `parsoid` can be used to replace the parser inside `wtf_wikipedia` with the output format `HTML` with just the Wiki markdown fetch `wtf_fetch` and the application of `parsoid` on the downloaded/fetched wiki source text.
+* Use a generic parser generator for specific expressions e.g. with [PEGJS](https://pegjs.org/). Can be used to generate a Javascript parser for specific purpose in `wtf_wikipedia`
