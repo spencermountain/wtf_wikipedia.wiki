@@ -76,3 +76,15 @@ The additional entries for a consistent WikiID mapping are added with a [regular
 
 ## Fetch with an Wiki URL
 If you can set up you own Media Wiki or want to fetch from an other Media Wiki which was not hosted by the Wiki Foundation, then you have to pass the wikiURL as options to `wtf.fetch`
+
+```javascript 
+let options = {
+  wikiUrl: 'https://dota2.gamepedia.com/api.php'
+}
+
+wtf.fetch('Abaddon', 'dota2', options).then(function(doc) {
+  console.log(doc.json())
+})
+```
+
+Added to Wiki according to discussion in issues
