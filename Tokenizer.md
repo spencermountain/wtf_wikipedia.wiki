@@ -31,5 +31,52 @@ This needs the introduction of `toJSON()` method that replaces the content in th
 The robustness to parsing order seems to very good and could save us some headaches, because it extracts the MATH-tags and REF-tags already in the `preProcess` step in which they were removed currently as well. Furthermore this preserves position in the text and the mathematical expression itself with `block` or `inline` type and label attribute for mathematical content without loosing the position of the math exps in the wiki source.
 
 ## Tokizer Steps and Workflow - Recommendation 
- 
+
+* **Step 1:** `wtf_fetch()` based on `cross-fetch` fetches the wiki source
+  * **Input:** 
+     * `language="en"` or `language="de"` to specify the language of the wiki source
+     * `domain="wikipedia"` or `domain="wikiversity"` or `domain="wikispecies"` to select the wiki domain the `wtf_fetch` pulls the wiki source from
+* **Output:**
+   *  wiki source text e.g. from `wikipedia` or `wikiversity`
+   * Remark: `wtf_fetch` extracts your `wtf.fetch()` in a separate module. 
+* **Step 2:** `wtf_tokenize()` 
+  * **Input:** 
+     * wiki source text e.g. from `wikipedia` or `wikiversity` fetched by `wtf_fetch`
+   * **Output:**
+     * wiki source text where e.g. mathematical expressions are replaced by tokens like `MATH-INLINE-839832492834_N12`. `wtf_wikipedia` treats those tokens just as words in a sentence. 
+* **Step 3:** `wtf_wikipedia()` 
+  * **Input:** 
+    * wiki source text with tokenized citations and mathematical expressions
+   * **Output:** object `doc` of type `Document`. Application of output methods for `text`, `html`, `latex`, `json` containing the tokens as words in sentences.  The tokens appear in the output of `doc. html()` or `doc.latex()` in `wtf_wikipedia` and in the JSON as well. 
+* **Step 4:** `wtf_tokenize` 
+  * **Input:** 
+    * string in the export format, text with tokenized citations and mathematical expressions
+  * **Output:**  detokenized export format in the `out` string is injected in the DeTokenizer w.g.`detokenize.html(data,out,options)` and in the output according of the desired format  the token replacement is performed e.g. for latex the detokenizer replaces the word/token `MATH-INLINE-839832492834_N12` by `$\sum_{n=0}^{\infty} \frac{x^n}{n!}$`. The only thing I guess would be helpful is that the constructors for the AST treenode e.g. `Reference`, `MathFormula`, .... should be extendable with additional export formats e.g. `doc.reveal()` that visits the AST tree nodes `Section`, `Paragraph`, `Sentence`, ....  and calls the appropriate `toReveal()` function for the node.
+Might be sufficient to add it the following way:
+```javascsript 
+Document.reveal = function () {
+   ....
+};
+
+Document.Section.reveal = function () {
+   ....
+};
+
+Document.Section.Paragraph.reveal = function () {
+   ....
+};
+...
+```
+`Section` might own different constructors for tree nodes of the AST (Abstract Syntax Tree), so 
+```javascsript 
+Document.Section.Table.reveal = function () {
+   ....
+};
+```
+resp. assigned to paragraph level.
+```javascsript 
+Document.Section.Paragraph.Table.reveal = function () {
+   ....
+};
+``` 
 
