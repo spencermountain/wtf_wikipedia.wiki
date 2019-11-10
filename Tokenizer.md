@@ -29,3 +29,7 @@ You mentioned that you affected by the parsing order all over the place. With th
 This needs the introduction of `toJSON()` method that replaces the content in the key-values pairs in the `doc`JSON-file.
 
 The robustness to parsing order seems to very good and could save us some headaches, because it extracts the MATH-tags and REF-tags already in the `preProcess` step in which they were removed currently as well. Furthermore this preserves position in the text and the mathematical expression itself with `block` or `inline` type and label attribute for mathematical content without loosing the position of the math exps in the wiki source.
+
+## Tokizer Steps and Workflow - Recommendation 
+ 
+
