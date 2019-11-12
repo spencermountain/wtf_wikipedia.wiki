@@ -35,7 +35,7 @@ The robustness to parsing order seems to very good and could save us some headac
 * **Step 1:** `wtf_fetch()` based on `cross-fetch` fetches the wiki source
   * **Input:** 
      * `language="en"` or `language="de"` to specify the language of the wiki source
-     * `domain="wikipedia"` or `domain="wikiversity"` or `domain="wikispecies"` to select the wiki domain the `wtf_fetch` pulls the wiki source from
+     * `domain="wikipedia"` or `domain="wikiversity"` or `domain="wikispecies"` to select the wiki domain for the Wiki `fetch()` call to pulls the wiki sources from.
 * **Output:**
    *  wiki source text e.g. from `wikipedia` or `wikiversity`
    * Remark: `wtf_fetch` extracts your `wtf.fetch()` in a separate module. 
