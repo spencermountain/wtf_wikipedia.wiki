@@ -51,7 +51,9 @@ The robustness to parsing order seems to very good and could save us some headac
 * **Step 4:** `wtf_tokenize` 
   * **Input:** 
     * string in the export format, text with tokenized citations and mathematical expressions
-  * **Output:**  detokenized export format in the `out` string is injected in the DeTokenizer w.g.`detokenize.html(data,out,options)` and in the output according of the desired format  the token replacement is performed e.g. for latex the detokenizer replaces the word/token `MATH-INLINE-839832492834_N12` by `$\sum_{n=0}^{\infty} \frac{x^n}{n!}$`. The only thing I guess would be helpful is that the constructors for the AST treenode e.g. `Reference`, `MathFormula`, .... should be extendable with additional export formats e.g. `doc.reveal()` that visits the AST tree nodes `Section`, `Paragraph`, `Sentence`, ....  and calls the appropriate `toReveal()` function for the node.
+  * **Output:**  detokenized export format in the `out` string is injected in the DeTokenizer w.g.`detokenize.html(out,data,options)`. In this case the output strint `out` is already in the HTML format. In the output `out` or in any other desired output format (e.g. `markdown`) the token replacement is performed e.g. for HTML the mathematical expressions are exported to MathJax and e.g. for latex the detokenizer replaces the word/token `MATH-INLINE-839832492834_N12` by `$\sum_{n=0}^{\infty} \frac{x^n}{n!}$`. 
+
+It seems that the only step is, that the constructors for the AST treenode e.g. `Reference`, `MathFormula`, .... should be extendable with additional export formats e.g. `doc.reveal()` that visits the AST tree nodes `Section`, `Paragraph`, `Sentence`, ....  and calls the appropriate `toReveal()` function for the node.
 Might be sufficient to add it the following way:
 ```javascsript 
 Document.reveal = function () {
