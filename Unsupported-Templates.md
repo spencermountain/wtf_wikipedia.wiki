@@ -1,6 +1,6 @@
 here's a list of the most-frequently used templates that we're currently ignoring.
 
-Please jump in by adding one [here](https://github.com/spencermountain/wtf_wikipedia/tree/master/src/templates)
+Please jump in by adding one [here](https://github.com/spencermountain/wtf_wikipedia/tree/master/src/template)
 
 it's usually pretty easy!
 
