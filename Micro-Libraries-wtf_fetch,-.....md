@@ -1,6 +1,7 @@
 If we regard `wtf` as a "`Wiki Transformation Framework`", in which all submodules/mirco libraries have the module name `wtf_my_module`, then a `wtf` node application or WebApp is chaining mirco libraries in a specific order to perform a job.
 
 * [`wtf_fetch`](https://www.github.com/niebert/wtf_fetch) was already extracted as one main job performed before   within `wtf_wikipedia´ (i.e. in  v7.3.0).
+* [`wtf_tokenizer`](https://www.github.com/niebert/wtf_tokenizer) is able to tokenize mathematical expressions and citation and stores the parsed content in a JSON similar to `wtf_wikipedia´. By options you may decide if you want to tokenize citations and/or mathematical expressions. The tokenizer is required for [Wiki2Reveal](https://niebert.github.io/Wiki2Reveal).
 * `wtf_url` (not implemented yet) transforms e.g. relative links to absolute links or replaces urls for images and other media to absolute links to WikiCommons.
 
 Those processing chain are connected with Promises in the root wtf which is now wtf_wikipedia.
