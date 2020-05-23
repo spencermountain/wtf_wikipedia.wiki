@@ -17,7 +17,7 @@ wtf.fetch('Toronto', 'en', function(err, doc) {
   console.log("JSON: doc="+JSON.stringify(doc,null,2))
 });
 ```
-You can fetch article e.g. from Wikiversity from the url: [https:// en.wikiversity.org/wiki/Water](https:// en.wikiversity.org/wiki/Water) with
+You can fetch article e.g. from Wikiversity from the url: https:// en.wikiversity.org/wiki/Water with the following javascript code
 ```javascript
 wtf.fetch('Water', 'enwikiversity', function(pError, pDoc) {
   // do something with parsed document in doc 
