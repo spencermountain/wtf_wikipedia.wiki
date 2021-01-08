@@ -1,6 +1,13 @@
 
 # Applications of wtf_wikipedia
 
+Application of `wtf_wikipedia` can be used in the following context:
+* fetch and parse one or more Wikipedia or Wikiversity articles and provide the results e.g. in an aggregated form (e.g. Wikibook in PDF format rendered on the client side). Rendering on the client side is helpful to reduce the workload and costs on the servers of the Wiki Foundation.
+* process the content and extract specific content elements for further analysis,
+* Wikipedia pages contain content to specific geolocations. Together with Augmented Reality packages, like [Location based AR.js](https://ar-js-org.github.io/AR.js-Docs/) an article in Wikipedia about the [Forum Romanum in Rome Italy](https://en.wikipedia.org/wiki/Roman_Forum) can be comibined with [3D models of the Forum Romanum](http://www.digitales-forum-romanum.de/) and learning resources can be assigned to real geolocation of the Forum Romanum in Rome. To do this the content about the Forum Romanum must be parsed from Wikipedia and geolocation (see [top right on Wikipedia article](https://en.wikipedia.org/wiki/Roman_Forum) ) must be extract to location the digital 3D model and the Wikipedia article to correct geolocation
+
+The example and use-case about shows basic principle to provide [Open Educational Resources](https://en.wikiversity.org/wiki/Open_Educational_Resources) to specific geolocation. The requirements and constraints analysis for such a use case will help to understand, how `wtf_wikipedia` will you to implement such OER learning resources. 
+
 ## Wiki2Reveal - on the fly cross compilation into a Presentation
 * **[Wikiversity Article with Mathematical Expression](https://de.wikiversity.org/wiki/Normen,_Metriken,_Topologie)**
 * **[Export Format RevealJS Presentation](https://niebert.github.io/FA1Reveal/FA1/topologie1/Normen_Metriken_Topologie_reveal.html)** - currently static export with [PanDocElectron](https://en.wikiversity.org/wiki/PanDocElectron) - can be generated on the fly with `wtf_wikipedia` with RevealJS export format.
