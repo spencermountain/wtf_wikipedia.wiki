@@ -3,7 +3,7 @@
 Mathematical expressions are used in many scientific and educational content (not only core mathematical disciplines like Calculus, Algebra, Geometry, Statistics,...). Mathematical expressions are used when specific content can be described in precise form of a finite combination of symbols that is well-formed according to rules that depend on the context in which the expression is used. A precise description of the methodology may include mathematical expression by which the results are determined.
 Removing the mathematical expressions from the MediaWiki content may result in an incomprehensive text fragement.
 
-This section describes the basic principles of handling mathematical expressions. The export functions are defined as library `math.js` in the subdirectories of `/src/02-section/start-to-end/`.
+This section describes the basic principles of handling mathematical expressions. The export functions are defined as library `math.js` in the subdirectory `/src/02-section/start-to-end/`.
 
 
 <span style="color: red">Important Remark:</span> Currently the export functions are defined already but the export of the parsed syntax tree of the document will not call these functions. A regular expression must distinguish the inline math from block math.
