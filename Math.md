@@ -24,6 +24,7 @@ while (match = re_all.exec(scripttext)) {
 ## Status for Handling Math Expressions in `wtf_wikipedia`
 ### Version 8.5.1
 
+Output rendering is now defined with plugins. This is a major step towards decomposition of parsing and processing task. Location `src/output` are not valid anymore and is replaced `plugin` concept.
 
 ## Inline Math and Display Math in Separate Lines
 In the german Wikiversity article about [mathematical Norms and Topology](https://de.wikiversity.org/wiki/Normen,_Metriken,_Topologie) you will recognize
