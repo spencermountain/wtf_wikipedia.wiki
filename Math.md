@@ -3,7 +3,7 @@
 Mathematical expressions are used in many scientific and educational content (not only core mathematical disciplines like Calculus, Algebra, Geometry, Statistics,...). Mathematical expressions are used when specific content can be described in precise form of a finite combination of symbols that is well-formed according to rules that depend on the context in which the expression is used. A precise description of the methodology may include mathematical expression by which the results are determined.
 Removing the mathematical expressions from the MediaWiki content may result in an incomprehensive text fragement.
 
-This section describes the basic principles of handling mathematical expressions. The export functions are defined as library `math.js` in the subdirectories of `/src/output/`.
+This section describes the basic principles of handling mathematical expressions. The export functions are defined as library `math.js` in the subdirectories of `/src/02-section/start-to-end/`.
 
 
 <span style="color: red">Important Remark:</span> Currently the export functions are defined already but the export of the parsed syntax tree of the document will not call these functions. A regular expression must distinguish the inline math from block math.
@@ -22,14 +22,14 @@ while (match = re_all.exec(scripttext)) {
 }
 ```
 ## Status for Handling Math Expressions in `wtf_wikipedia`
-### Version 5.0
+### Version 8.5.1
 
 
 ## Inline Math and Display Math in Separate Lines
 In the german Wikiversity article about [mathematical Norms and Topology](https://de.wikiversity.org/wiki/Normen,_Metriken,_Topologie) you will recognize
-* (`INLINE`) inline mathematical expressions in the text and
-* (`BLOCK`) separated mathematical expression in a single line.
-These two different applications of mathematical expressions can be distinguished by a leading colon ":" in the first column of Wiki Markdown article. In the following example `f(x)` is representation of a [mathematical expression in LaTeX](https://www.mediawiki.org/wiki/Extension:Math/Help:Formula).
+* (`INLINE`) inline mathematical expressions in the text (e.g. `<math display="inline">\sum_{n=1}^\infty 3^{-n}</math>`) and
+* (`BLOCK`) separated mathematical expression in a single line (e.g. `<math display="block">f(x):=\sum_{n=0}^\infty c_n \cdot (x-x_0)^{-n}</math>`).
+These two different applications of mathematical expressions can be distinguished by a leading colon ":" in the first column of Wiki Markdown article or better if supported by the author in Wikipedia/Wikiversity with the `display` attribute set to `inline` or `block`. In the following example `f(x)` is representation of a [mathematical expression in LaTeX](https://www.mediawiki.org/wiki/Extension:Math/Help:Formula) resp. [Wikipedia help for displaying a formula](https://en.wikipedia.org/wiki/Help:Displaying_a_formula).
 ```html
 This expression <math> f(x) </math> is a mathematical INLINE expression.
 The next line is a BLOCK expression in a separate line.
